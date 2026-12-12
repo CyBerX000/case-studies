@@ -204,3 +204,5 @@ body.is-leaving main, body.is-leaving footer { opacity: 0; filter: blur(6px); tr
 }
 /* keep section titles clear of the sticky top bar when jumping to them */
 main [id] { scroll-margin-top: clamp(80px, 9vw, 110px); }
+.topbar .back { white-space: nowrap; }
+@media (max-width: 520px) { .topbar__end > a { display: none; } }

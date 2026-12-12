@@ -6,6 +6,7 @@ UI/UX case studies, each as a fast, fully responsive web page with an interactiv
 
 | Project | Page |
 |---|---|
+| Elixira — Wellness E-commerce App | [EN](https://cyberx000.github.io/case-studies/elixira/) · [AR](https://cyberx000.github.io/case-studies/elixira/ar/) |
 | Rahhāl — Travel App | [EN](https://cyberx000.github.io/case-studies/rahhal/) · [AR](https://cyberx000.github.io/case-studies/rahhal/ar/) |
 
 ## Structure
@@ -18,3 +19,5 @@ assets/js/main.js     shared behaviour: scroll reveal, journey path, prototype e
 ```
 
 Plain HTML + CSS + a little JavaScript — no build step. Hosted on GitHub Pages.
+
+`tools/build_elixira.py` generates the Elixira EN + AR pages from one template (keeps both languages in sync).
