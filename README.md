@@ -6,7 +6,7 @@ UI/UX case studies, each as a fast, fully responsive web page with an interactiv
 
 | Project | Page |
 |---|---|
-| Rahhāl — Travel App | [/rahhal/](https://cyberx000.github.io/case-studies/rahhal/) |
+| Rahhāl — Travel App | [EN](https://cyberx000.github.io/case-studies/rahhal/) · [AR](https://cyberx000.github.io/case-studies/rahhal/ar/) |
 
 ## Structure
 ```

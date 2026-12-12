@@ -65,7 +65,7 @@
       holder.appendChild(f);
       holder.classList.add('is-loaded');
       holder.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      btn.textContent = 'Prototype loaded ✓';
+      btn.textContent = btn.dataset.loaded || 'Prototype loaded ✓';
       btn.disabled = true;
     });
   });

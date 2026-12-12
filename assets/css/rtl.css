@@ -1,0 +1,24 @@
+/* ==========================================================
+   Arabic / RTL layer — loaded only on Arabic pages
+   ========================================================== */
+[dir="rtl"] {
+  --font-display: "Readex Pro", "Segoe UI", Tahoma, sans-serif;
+  --font-body: "Readex Pro", "Segoe UI", Tahoma, sans-serif;
+}
+[dir="rtl"] body { line-height: 1.85; }
+
+/* Arabic letters must stay joined: no letter-spacing, no uppercase */
+[dir="rtl"] .eyebrow,
+[dir="rtl"] .shot__label { letter-spacing: 0; text-transform: none; }
+[dir="rtl"] .h1,
+[dir="rtl"] .section-title { letter-spacing: 0; line-height: 1.2; font-weight: 500; }
+[dir="rtl"] .h1 { font-size: clamp(3rem, 1.6rem + 5.6vw, 6.4rem); }
+[dir="rtl"] .section-title { font-size: clamp(2.4rem, 1.3rem + 4.4vw, 5.6rem); }
+[dir="rtl"] .quote { font-style: normal; }
+
+/* Arrows point the other way */
+[dir="rtl"] .arrow { transform: scaleX(-1); }
+@media (max-width: 600px) { [dir="rtl"] .arrow { transform: rotate(90deg); } }
+
+/* Keep Latin snippets (brand names, hex codes, app copy) left-to-right */
+[dir="rtl"] .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }

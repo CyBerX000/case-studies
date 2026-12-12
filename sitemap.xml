@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://cyberx000.github.io/case-studies/</loc></url>
-  <url><loc>https://cyberx000.github.io/case-studies/rahhal/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://cyberx000.github.io/case-studies/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cyberx000.github.io/case-studies/ar/"/></url>
+  <url><loc>https://cyberx000.github.io/case-studies/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberx000.github.io/case-studies/"/></url>
+  <url><loc>https://cyberx000.github.io/case-studies/rahhal/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://cyberx000.github.io/case-studies/rahhal/ar/"/></url>
+  <url><loc>https://cyberx000.github.io/case-studies/rahhal/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cyberx000.github.io/case-studies/rahhal/"/></url>
 </urlset>

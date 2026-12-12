@@ -159,3 +159,13 @@ body {
   * { animation: none !important; }
 }
 .no-js .reveal { opacity: 1; transform: none; }
+
+/* ---------- Language switch ---------- */
+.topbar__end { display: flex; align-items: center; gap: clamp(12px, 2vw, 22px); }
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--text) 35%, transparent); opacity: 1 !important;
+}
+.lang-switch:hover { border-color: var(--accent); }
+.lang-switch[lang="ar"] { font-family: "Readex Pro", system-ui, sans-serif; }
+.lang-switch[lang="en"] { font-family: "Montserrat", system-ui, sans-serif; }
