@@ -147,14 +147,24 @@ svg.journey path { fill: none; stroke: var(--brand); stroke-width: 3; stroke-das
 .proto .phone { --w: clamp(220px, 24vw, 330px); }
 .proto__text { display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
 .proto__btns { display: flex; flex-wrap: wrap; gap: 12px; }
-.embed { width: 100%; aspect-ratio: 16 / 10; border-radius: var(--radius-sm); overflow: hidden; background: #0b1111; border: 1px solid #2c4141; display: none; }
-.embed.is-loaded { display: block; }
-.embed iframe { width: 100%; height: 100%; border: 0; }
+/* Live prototype replaces the phone image in place */
+.proto-stage { display: flex; justify-content: center; }
+.proto-stage.is-loaded {
+  position: relative; width: clamp(300px, 30vw, 400px); aspect-ratio: 390 / 844;
+  border-radius: 28px; overflow: hidden; background: #0b1111; border: 1px solid #2c4141;
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,.6);
+}
+.proto-stage.is-loaded::before {
+  content: "Loading prototype…"; position: absolute; inset: 0; display: grid; place-items: center;
+  color: var(--muted); font-size: var(--fs-small); animation: pulse 1.4s ease-in-out infinite;
+}
+.proto-stage iframe { position: relative; width: 100%; height: 100%; border: 0; }
+@keyframes pulse { 50% { opacity: .35; } }
 @media (max-width: 800px) {
   .proto { grid-template-columns: 1fr; justify-items: center; text-align: center; }
   .proto__text { align-items: center; }
   .proto__btns { justify-content: center; }
-  .embed { aspect-ratio: 9 / 16; }
+  .proto-stage.is-loaded { width: 100%; aspect-ratio: auto; height: min(82svh, 760px); }
 }
 
 /* ---------- Footer ---------- */

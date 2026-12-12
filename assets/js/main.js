@@ -61,10 +61,12 @@
       f.src = holder.dataset.src;
       f.title = holder.dataset.title || 'Interactive prototype';
       f.allowFullscreen = true;
-      f.loading = 'lazy';
-      holder.innerHTML = '';
+            holder.innerHTML = '';
       holder.appendChild(f);
       holder.classList.add('is-loaded');
+      holder.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      btn.textContent = 'Prototype loaded ✓';
+      btn.disabled = true;
     });
   });
 
