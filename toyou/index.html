@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>To You — UI Audit & Redesign Case Study | Hamda Alshamsi</title>
+  <meta name="description" content="A UI audit and redesign of To You, a Saudi food and delivery app. Nine UI heuristics, before/after comparisons and the redesigned screens — a case study by Hamda Alshamsi.">
+  <meta name="author" content="Hamda Alshamsi">
+  <link rel="canonical" href="https://cyberx000.github.io/case-studies/toyou/">
+  <link rel="alternate" hreflang="en" href="https://cyberx000.github.io/case-studies/toyou/">
+  <link rel="alternate" hreflang="ar" href="https://cyberx000.github.io/case-studies/toyou/ar/">
+  <link rel="alternate" hreflang="x-default" href="https://cyberx000.github.io/case-studies/toyou/">
+  <meta name="theme-color" content="#003463">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="To You — UI Audit &amp; Redesign">
+  <meta property="og:description" content="Nine UI heuristics, before/after comparisons and a cleaner, food-first redesign. A case study by Hamda Alshamsi.">
+  <meta property="og:url" content="https://cyberx000.github.io/case-studies/toyou/">
+  <meta property="og:image" content="https://cyberx000.github.io/case-studies/toyou/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23003463'/%3E%3Cpath d='M14 14l38 18-38 18 10-18z' fill='%235FD08A'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Readex+Pro:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/base.css?v=7">
+  <link rel="stylesheet" href="toyou.css?v=7">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"To You — UI Audit & Redesign","author":{"@type":"Person","name":"Hamda Alshamsi"},"image":"https://cyberx000.github.io/case-studies/toyou/img/og.jpg","inLanguage":"en"}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="wrap">
+    <a class="back" href="../">← All case studies</a>
+    <div class="topbar__end"><a href="#compare">Before / after ↓</a><nav class="lang-toggle" data-pos="0" aria-label="Language / اللغة"><span class="lang-thumb" aria-hidden="true"></span><a href="./" lang="en" hreflang="en" class="is-active" aria-current="page">EN</a><a href="ar/" lang="ar" hreflang="ar">عربي</a></nav></div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="title">
+    <div class="hero__rings" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero__text">
+        <p class="eyebrow">Made by Hamda Alshamsi</p>
+        <img class="hero__logo" src="img/logo.webp" width="741" height="344" alt="To You logo" dir="ltr">
+        <h1 id="title" class="h1">UI Audit<br><span style="white-space:nowrap">&amp; Redesign</span></h1>
+        <p class="lead">A self-initiated audit of a Saudi delivery app: what gets in the way of ordering food, and how a calmer, food-first interface could fix it.</p>
+        <ul class="pills" aria-label="Project tags"><li class="pill pill--solid">UI Audit</li><li class="pill">Redesign</li><li class="pill">Mobile · iOS</li></ul>
+      </div>
+      <div class="hero__phones" aria-hidden="true">
+        <img class="pa" src="img/phoneA.webp" width="662" height="1077" alt="">
+        <img class="pb" src="img/phoneB.webp" width="593" height="999" alt="">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="about">
+    <div class="wrap stack">
+      <article class="card card--navy about reveal">
+        <div class="stack" style="gap:14px"><h2 id="about" class="h3">About To You</h2><p class="muted">To You is a Saudi delivery app that brings a wide range of restaurants, groceries and shops to your doorstep. It covers a lot — food, groceries, gifts, a wallet, a loyalty club — which is exactly why its interface has to work hard to stay simple.</p></div>
+        <img src="img/logo.webp" width="741" height="344" alt="" loading="lazy">
+      </article>
+      <article class="card card--navy reveal"><p class="statement">I decided to rethink the design of the To You app and audit its interface against core UI design principles.</p></article>
+      <dl class="grid grid-3" style="margin:0"><div class="card card--navy meta reveal"><dt class="k">Category</dt><dd class="v" style="margin:0">Food delivery 🍔</dd></div><div class="card card--navy meta reveal" data-delay="1"><dt class="k">My Role</dt><dd class="v" style="margin:0">UI Auditor & Designer</dd></div><div class="card card--navy meta reveal" data-delay="2"><dt class="k">Tools</dt><dd class="v" style="margin:0">Figma</dd></div></dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="before">
+    <div class="wrap stack">
+      <h2 id="before" class="section-title reveal">core screens <span class="star" aria-hidden="true">*</span></h2>
+      <p class="lead reveal">The original To You app, captured in March 2024 — the six screens on the main ordering path.</p>
+      <div class="before-grid"><figure class="reveal" style="margin:0"><div class="shot-img"><img src="img/b1.webp" width="390" height="824" loading="lazy" alt="Onboarding — original"></div><figcaption class="cap">Onboarding</figcaption></figure><figure class="reveal" data-delay="1" style="margin:0"><div class="shot-img"><img src="img/b2.webp" width="390" height="824" loading="lazy" alt="Home — original"></div><figcaption class="cap">Home</figcaption></figure><figure class="reveal" data-delay="2" style="margin:0"><div class="shot-img"><img src="img/b3.webp" width="390" height="824" loading="lazy" alt="Restaurant — original"></div><figcaption class="cap">Restaurant</figcaption></figure><figure class="reveal" style="margin:0"><div class="shot-img"><img src="img/b4.webp" width="390" height="824" loading="lazy" alt="Cart — original"></div><figcaption class="cap">Cart</figcaption></figure><figure class="reveal" data-delay="1" style="margin:0"><div class="shot-img"><img src="img/b5.webp" width="390" height="824" loading="lazy" alt="Checkout — original"></div><figcaption class="cap">Checkout</figcaption></figure><figure class="reveal" data-delay="2" style="margin:0"><div class="shot-img"><img src="img/b6.webp" width="390" height="824" loading="lazy" alt="More — original"></div><figcaption class="cap">More</figcaption></figure></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="heur">
+    <div class="wrap stack">
+      <h2 id="heur" class="section-title reveal">UI audit heuristics <span class="star" aria-hidden="true">*</span></h2>
+      <p class="lead reveal">I checked every screen against nine heuristics. For each one: what I found, and what the redesign does about it.</p>
+      <div class="heur"><article class="reveal"><span class="icon">01</span><h3>Layout</h3>
+          <p class="row was"><b>Found</b>Home stacks three different grids (Order Now, ToYou with, Services) with no clear priority, and a floating cart bubble covers content.</p><p class="row now"><b>Fix</b>One promo banner, one category row and one list — the cart moves into the centre of the tab bar.</p></article><article class="reveal" data-delay="1"><span class="icon">02</span><h3>Alignment</h3>
+          <p class="row was"><b>Found</b>Labels, icons and floating buttons sit on different edges; the restaurant header text overlaps its photo.</p><p class="row now"><b>Fix</b>Every element snaps to the same side margin and a shared left edge.</p></article><article class="reveal" data-delay="2"><span class="icon">03</span><h3>Spacing</h3>
+          <p class="row was"><b>Found</b>Tiles are tightly packed and sections run into each other, so the screen feels crowded.</p><p class="row now"><b>Fix</b>Generous space between sections and the same inner padding in every card.</p></article><article class="reveal"><span class="icon">04</span><h3>Consistency</h3>
+          <p class="row was"><b>Found</b>Filled, outlined and illustrated icons are mixed, and buttons come in three different shapes.</p><p class="row now"><b>Fix</b>One outlined icon set, one pill-shaped button style and one card radius everywhere.</p></article><article class="reveal" data-delay="1"><span class="icon">05</span><h3>Typography</h3>
+          <p class="row was"><b>Found</b>Many sizes and weights compete; grey captions are small and hard to read.</p><p class="row now"><b>Fix</b>A clear scale: bold titles, medium labels and regular body text in one family.</p></article><article class="reveal" data-delay="2"><span class="icon">06</span><h3>Colors</h3>
+          <p class="row was"><b>Found</b>The light-cyan “Place order” button looks disabled, and cyan, teal, navy and red badges all compete.</p><p class="row now"><b>Fix</b>Navy for primary actions, green for positive states, red only for alerts.</p></article><article class="reveal"><span class="icon">07</span><h3>Visual Hierarchy</h3>
+          <p class="row was"><b>Found</b>The red “22 messages” badge draws more attention than the cart or the checkout button.</p><p class="row now"><b>Fix</b>One clear primary action per screen, with the total placed right next to it.</p></article><article class="reveal" data-delay="1"><span class="icon">08</span><h3>Imagery</h3>
+          <p class="row was"><b>Found</b>Small, inconsistent thumbnails; onboarding uses a busy street map.</p><p class="row now"><b>Fix</b>Large, appetizing food photography leads onboarding, product pages and cards.</p></article><article class="reveal" data-delay="2"><span class="icon">09</span><h3>Sizing</h3>
+          <p class="row was"><b>Found</b>Small tap targets — hearts, the quantity stepper and the “Edit options” link.</p><p class="row now"><b>Fix</b>Thumb-friendly buttons and steppers, and full-width Add / Checkout / Pay buttons.</p></article></div>
+    </div>
+  </section>
+
+  <section class="band compare-wrap" id="compare" aria-labelledby="cmp">
+    <div class="wrap stack">
+      <h2 id="cmp" class="section-title reveal">before / after <span class="star" aria-hidden="true">*</span></h2>
+      <p class="lead reveal">Drag the handle on each screen to compare the original app with the redesign.</p>
+      <div class="pairs">
+        <article class="pair reveal">
+          <div class="compare" style="--pos:50%">
+            <img src="img/b1.webp" alt="Onboarding — Before" loading="lazy">
+            <img class="after" src="img/a1.webp" alt="Onboarding — After" loading="lazy">
+            <span class="tag b">Before</span><span class="tag a">After</span>
+            <span class="handle" aria-hidden="true"></span>
+            <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the original and redesigned screen: Onboarding">
+          </div>
+          <h3>Onboarding</h3><p>A map full of pins becomes one appetizing photo and a single clear button.</p>
+        </article>
+        <article class="pair reveal" data-delay="1">
+          <div class="compare" style="--pos:50%">
+            <img src="img/b2.webp" alt="Home — Before" loading="lazy">
+            <img class="after" src="img/a2.webp" alt="Home — After" loading="lazy">
+            <span class="tag b">Before</span><span class="tag a">After</span>
+            <span class="handle" aria-hidden="true"></span>
+            <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the original and redesigned screen: Home">
+          </div>
+          <h3>Home</h3><p>Three competing grids become one banner, one category row and a list of favourites.</p>
+        </article>
+        <article class="pair reveal" data-delay="2">
+          <div class="compare" style="--pos:50%">
+            <img src="img/b3.webp" alt="Restaurant → Product — Before" loading="lazy">
+            <img class="after" src="img/a3.webp" alt="Restaurant → Product — After" loading="lazy">
+            <span class="tag b">Before</span><span class="tag a">After</span>
+            <span class="handle" aria-hidden="true"></span>
+            <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the original and redesigned screen: Restaurant → Product">
+          </div>
+          <h3>Restaurant → Product</h3><p>The crowded header is replaced by a big photo, key facts and one Add button.</p>
+        </article>
+        <article class="pair reveal">
+          <div class="compare" style="--pos:50%">
+            <img src="img/b4.webp" alt="Cart → Basket — Before" loading="lazy">
+            <img class="after" src="img/a4.webp" alt="Cart → Basket — After" loading="lazy">
+            <span class="tag b">Before</span><span class="tag a">After</span>
+            <span class="handle" aria-hidden="true"></span>
+            <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the original and redesigned screen: Cart → Basket">
+          </div>
+          <h3>Cart → Basket</h3><p>Clear quantities and prices per item, with the total next to Checkout.</p>
+        </article>
+        <article class="pair reveal" data-delay="1">
+          <div class="compare" style="--pos:50%">
+            <img src="img/b5.webp" alt="Checkout → Confirmation — Before" loading="lazy">
+            <img class="after" src="img/a5.webp" alt="Checkout → Confirmation — After" loading="lazy">
+            <span class="tag b">Before</span><span class="tag a">After</span>
+            <span class="handle" aria-hidden="true"></span>
+            <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the original and redesigned screen: Checkout → Confirmation">
+          </div>
+          <h3>Checkout → Confirmation</h3><p>Address and payment in one bottom sheet; the Pay button is never disabled-looking.</p>
+        </article>
+        <article class="pair reveal" data-delay="2">
+          <div class="compare" style="--pos:50%">
+            <img src="img/b6.webp" alt="More → My Account — Before" loading="lazy">
+            <img class="after" src="img/a6.webp" alt="More → My Account — After" loading="lazy">
+            <span class="tag b">Before</span><span class="tag a">After</span>
+            <span class="handle" aria-hidden="true"></span>
+            <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the original and redesigned screen: More → My Account">
+          </div>
+          <h3>More → My Account</h3><p>A long settings list becomes quick shortcuts plus grouped options.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band redesign" aria-labelledby="red">
+    <div class="wrap stack">
+      <h2 id="red" class="h3 reveal" style="text-align:center;font-size:var(--fs-h3)">Introducing the redesigned To You app</h2>
+      <div class="after-grid"><figure class="reveal"><img src="img/a1.webp" width="390" height="842" loading="lazy" alt="Onboarding"><figcaption>Onboarding</figcaption></figure><figure class="reveal" data-delay="1"><img src="img/a2.webp" width="390" height="842" loading="lazy" alt="Home"><figcaption>Home</figcaption></figure><figure class="reveal" data-delay="2"><img src="img/a3.webp" width="390" height="842" loading="lazy" alt="Product"><figcaption>Product</figcaption></figure><figure class="reveal"><img src="img/a4.webp" width="390" height="842" loading="lazy" alt="Basket"><figcaption>Basket</figcaption></figure><figure class="reveal" data-delay="1"><img src="img/a5.webp" width="390" height="842" loading="lazy" alt="Order confirmation"><figcaption>Order confirmation</figcaption></figure><figure class="reveal" data-delay="2"><img src="img/a6.webp" width="390" height="842" loading="lazy" alt="My account"><figcaption>My account</figcaption></figure></div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="learned">
+    <div class="wrap stack">
+      <h2 id="learned" class="section-title reveal">what I learned <span class="star" aria-hidden="true">*</span></h2>
+      <div class="grid grid-3 learn"><article class="card card--navy reveal"><h3 class="h4">Audit before you redesign</h3><p class="muted">Naming each problem against a heuristic made every change easy to explain — it was never “I just like it better”.</p></article><article class="card card--navy reveal" data-delay="1"><h3 class="h4">Less on home, more ordering</h3><p class="muted">Removing competing grids made the main path — find food, add, pay — obvious within seconds.</p></article><article class="card card--navy reveal" data-delay="2"><h3 class="h4">Next steps</h3><p class="muted">Test the redesign with real To You users, design the Arabic (RTL) version and extend the system to groceries and gifts.</p></article></div>
+      <p class="disclaimer reveal">Note: this is a personal, self-initiated audit done for learning. It is not affiliated with, reviewed by or endorsed by To You.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="band footer">
+  <div class="wrap stack">
+    <p class="section-title">thank you for your time</p>
+    <p class="h4">Made with love ❤️</p>
+    <hr>
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center">
+      <small>A UI audit & redesign by Hamda Alshamsi · <span data-year>2026</span></small>
+      <nav aria-label="Footer"><a href="../">All case studies</a><a href="#main">Back to top ↑</a></nav>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/main.js?v=7" defer></script>
+</body>
+</html>

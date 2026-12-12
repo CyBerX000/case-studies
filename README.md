@@ -6,6 +6,7 @@ UI/UX case studies, each as a fast, fully responsive web page with an interactiv
 
 | Project | Page |
 |---|---|
+| To You — UI Audit & Redesign | [EN](https://cyberx000.github.io/case-studies/toyou/) · [AR](https://cyberx000.github.io/case-studies/toyou/ar/) |
 | Elixira — Wellness E-commerce App | [EN](https://cyberx000.github.io/case-studies/elixira/) · [AR](https://cyberx000.github.io/case-studies/elixira/ar/) |
 | Rahhāl — Travel App | [EN](https://cyberx000.github.io/case-studies/rahhal/) · [AR](https://cyberx000.github.io/case-studies/rahhal/ar/) |
 

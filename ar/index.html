@@ -20,14 +20,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/base.css?v=6">
-  <link rel="stylesheet" href="../assets/css/rtl.css?v=6">
+  <link rel="stylesheet" href="../assets/css/base.css?v=7">
+  <link rel="stylesheet" href="../assets/css/rtl.css?v=7">
   <style>
     .hero-index{padding-block:clamp(64px,10vw,140px) clamp(40px,6vw,80px)}
     .projects{display:grid;gap:clamp(16px,2vw,28px);grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
     .project{display:flex;flex-direction:column;border-radius:var(--radius);overflow:hidden;background:var(--surface);border:1px solid var(--line);text-decoration:none;transition:transform .3s ease,border-color .3s ease}
     .project:hover{transform:translateY(-4px);border-color:var(--accent)}
-    .project img{width:100%;aspect-ratio:1560/832;object-fit:cover;background:#fff}
+    .project img{width:100%;aspect-ratio:1560/832;object-fit:cover;object-position:center;background:#fff}
     .project div{padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column;gap:6px}
   </style>
 </head>
@@ -52,10 +52,14 @@
           <img src="../elixira/img/banner.webp" width="1560" height="832" alt="تطبيق متجر إلكسيرا" loading="lazy">
           <div><p class="eyebrow">تطبيق متجر إلكتروني · تصميم واجهات</p><h2 class="h4">إلكسيرا — متجر عافية هادئ</h2></div>
         </a>
+        <a class="project reveal" href="../toyou/ar/">
+          <img src="../toyou/img/banner.webp" width="1560" height="1101" alt="تدقيق وإعادة تصميم تو يو" loading="lazy">
+          <div><p class="eyebrow">تدقيق واجهة · إعادة تصميم</p><h2 class="h4">تو يو — إعادة تصميم تضع الطعام أولاً</h2></div>
+        </a>
       </div>
     </div>
   </section>
 </main>
-<script src="../assets/js/main.js?v=6" defer></script>
+<script src="../assets/js/main.js?v=7" defer></script>
 </body>
 </html>

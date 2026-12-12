@@ -10,7 +10,7 @@ PROTO = ("https://www.figma.com/proto/f6yiUgyclQ3a7x3BSUboQo/Hamda-Alshamsi_Week
          "?node-id=2138-7704&page-id=1%3A22406&starting-point-node-id=2138%3A7704&scaling=scale-down-width&content-scaling=fixed&hide-ui=1")
 EMBED = "https://www.figma.com/embed?embed_host=share&url=" + (
     PROTO.replace("%", "%25").replace(":", "%3A").replace("/", "%2F").replace("?", "%3F").replace("=", "%3D").replace("&", "%26"))
-V = "6"
+V = "7"
 ARROW = '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 
 T = {

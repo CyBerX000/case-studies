@@ -98,6 +98,15 @@
   // coming back with the browser's back button: undo the fade
   window.addEventListener('pageshow', () => document.body.classList.remove('is-leaving'));
 
-  /* 5. Current year in footers */
+  /* 5. Before / after comparison sliders */
+  document.querySelectorAll('.compare').forEach((box) => {
+    const range = box.querySelector('input[type=range]');
+    if (!range) return;
+    const set = (v) => box.style.setProperty('--pos', v + '%');
+    set(range.value);
+    range.addEventListener('input', () => set(range.value));
+  });
+
+  /* 6. Current year in footers */
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 })();
