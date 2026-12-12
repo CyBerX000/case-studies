@@ -1,6 +1,8 @@
 /* Case Studies — shared behaviour (no libraries) */
 (() => {
   document.documentElement.classList.remove('no-js');
+  // smooth in-page scrolling, enabled only after load so arriving on a #section jumps straight there
+  window.addEventListener('load', () => { document.documentElement.style.scrollBehavior = 'smooth'; });
 
   /* 1. Reveal elements as they scroll into view */
   const items = document.querySelectorAll('.reveal');
@@ -70,6 +72,32 @@
     });
   });
 
-  /* 4. Current year in footers */
+  /* 4. Language toggle: slide the thumb, keep the reader's place, then switch */
+  const supportsVT = 'CSSViewTransitionRule' in window;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.lang-toggle a:not(.is-active)').forEach((link) => {
+    link.addEventListener('click', (ev) => {
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+      ev.preventDefault();
+      // remember which section is on screen (ids are the same in both languages)
+      const heads = [...document.querySelectorAll('main h2[id]')];
+      let current = '';
+      heads.forEach((h) => { if (h.getBoundingClientRect().top < innerHeight * 0.45) current = h.id; });
+      const url = new URL(link.getAttribute('href'), location.href);
+      if (current && window.scrollY > 200) url.hash = current;
+      const toggle = link.closest('.lang-toggle');
+      toggle.dataset.pos = toggle.dataset.pos === '1' ? '0' : '1';
+      toggle.querySelectorAll('a').forEach((a) => a.classList.toggle('is-active', a === link));
+      const go = () => { location.href = url.href; };
+      if (reduce) return go();
+      if (supportsVT) return setTimeout(go, 220);
+      setTimeout(() => document.body.classList.add('is-leaving'), 140);
+      setTimeout(go, 420);
+    });
+  });
+  // coming back with the browser's back button: undo the fade
+  window.addEventListener('pageshow', () => document.body.classList.remove('is-leaving'));
+
+  /* 5. Current year in footers */
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 })();
