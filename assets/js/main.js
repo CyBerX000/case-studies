@@ -1,0 +1,73 @@
+/* Case Studies — shared behaviour (no libraries) */
+(() => {
+  document.documentElement.classList.remove('no-js');
+
+  /* 1. Reveal elements as they scroll into view */
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach((el) => io.observe(el));
+  } else {
+    items.forEach((el) => el.classList.add('is-in'));
+  }
+
+  /* 2. Dashed journey path that links the screens in [data-journey]
+        Re-drawn on resize so it fits every screen size. */
+  const journeys = document.querySelectorAll('[data-journey]');
+  const NS = 'http://www.w3.org/2000/svg';
+  const drawJourney = (box) => {
+    let svg = box.querySelector(':scope > svg.journey');
+    if (!svg) {
+      svg = document.createElementNS(NS, 'svg');
+      svg.classList.add('journey');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.appendChild(document.createElementNS(NS, 'path'));
+      box.prepend(svg);
+    }
+    const r = box.getBoundingClientRect();
+    svg.setAttribute('viewBox', `0 0 ${r.width} ${r.height}`);
+    svg.setAttribute('width', r.width);
+    svg.setAttribute('height', r.height);
+    const pts = [...box.querySelectorAll('[data-journey-point]')].map((el) => {
+      const b = el.getBoundingClientRect();
+      return [b.left - r.left + b.width / 2, b.top - r.top + b.height / 2];
+    });
+    if (pts.length < 2) return;
+    let d = `M ${pts[0][0]} ${Math.max(0, pts[0][1] - 260)} L ${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], my = (y0 + y1) / 2;
+      d += ` C ${x0} ${my}, ${x1} ${my}, ${x1} ${y1}`;
+    }
+    svg.firstChild.setAttribute('d', d);
+  };
+  const redraw = () => journeys.forEach(drawJourney);
+  if (journeys.length) {
+    redraw();
+    window.addEventListener('load', redraw);
+    let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(redraw, 120); });
+    if ('ResizeObserver' in window) journeys.forEach((j) => new ResizeObserver(redraw).observe(j));
+  }
+
+  /* 3. Load an embedded prototype only when asked (keeps the page fast) */
+  document.querySelectorAll('[data-embed]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const holder = document.getElementById(btn.dataset.embed);
+      if (!holder) return;
+      const f = document.createElement('iframe');
+      f.src = holder.dataset.src;
+      f.title = holder.dataset.title || 'Interactive prototype';
+      f.allowFullscreen = true;
+      f.loading = 'lazy';
+      holder.innerHTML = '';
+      holder.appendChild(f);
+      holder.classList.add('is-loaded');
+    });
+  });
+
+  /* 4. Current year in footers */
+  document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+})();

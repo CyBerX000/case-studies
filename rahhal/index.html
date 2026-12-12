@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rahhāl — Travel App UI Case Study | Hamda Alshamsi</title>
+  <meta name="description" content="Rahhāl is a travel discovery and booking app for Saudi Arabia and the Gulf. A UI/UX case study by Hamda Alshamsi: research, persona, user flow, wireframes, hi-fi screens and an interactive prototype.">
+  <meta name="author" content="Hamda Alshamsi">
+  <link rel="canonical" href="https://cyberx000.github.io/case-studies/rahhal/">
+  <meta name="theme-color" content="#000000">
+
+  <!-- Social sharing (WhatsApp, LinkedIn, X) -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Rahhāl — Travel App UI Case Study">
+  <meta property="og:description" content="Discover places across Saudi Arabia and the Gulf and book them in three clear steps. A UI/UX case study by Hamda Alshamsi.">
+  <meta property="og:url" content="https://cyberx000.github.io/case-studies/rahhal/">
+  <meta property="og:image" content="https://cyberx000.github.io/case-studies/rahhal/img/og.jpg">
+  <meta property="og:image:width" content="1560">
+  <meta property="og:image:height" content="832">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='22' cy='26' r='12' fill='%23FFD05A'/%3E%3Cpath d='M30 34 42 14l12 20z' fill='%23013D59'/%3E%3Cpath d='M6 32h52a26 26 0 0 1-52 0z' fill='%2333C6D4'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@500;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="rahhal.css">
+  <link rel="preload" as="image" href="img/home.webp">
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"CreativeWork","name":"Rahhāl — Travel App UI Case Study","author":{"@type":"Person","name":"Hamda Alshamsi"},"about":"UI/UX design of a travel discovery and booking app","image":"https://cyberx000.github.io/case-studies/rahhal/img/og.jpg","inLanguage":"en"}
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="back" href="../">← All case studies</a>
+    <a href="#prototype">View prototype ↗</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap">
+      <div class="hero__text">
+        <p class="eyebrow">Made by Hamda Alshamsi</p>
+        <img class="hero__logo" src="img/logo.webp" width="880" height="137" alt="Rahhāl logo">
+        <h1 id="title" class="h1">Case study</h1>
+        <p class="lead">Discover breathtaking places across Saudi Arabia and the Gulf — and book them in three clear steps, with the full price shown upfront.</p>
+        <ul class="pills" aria-label="Project tags">
+          <li class="pill pill--solid">Travel App</li>
+          <li class="pill">UI Design</li>
+          <li class="pill">Mobile · iOS</li>
+        </ul>
+      </div>
+      <div class="hero__phones" aria-hidden="true">
+        <div class="phone"><img src="img/detail.webp" width="390" height="1519" alt=""></div>
+        <div class="phone"><img src="img/home.webp" width="390" height="1142" alt=""></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRAND BANNER -->
+  <section class="section" aria-label="Brand">
+    <div class="wrap">
+      <picture class="banner reveal">
+        <source media="(max-width: 600px)" srcset="img/banner-sm.webp" width="700" height="500">
+        <img src="img/banner.webp" width="1560" height="832" loading="lazy" alt="The Rahhāl wordmark behind a phone showing the app's splash screen, surrounded by soft clouds.">
+      </picture>
+    </div>
+  </section>
+
+  <!-- OVERVIEW -->
+  <section class="section" aria-labelledby="what">
+    <div class="wrap">
+      <article class="card reveal">
+        <h2 id="what" class="h3">What is Rahhāl?</h2>
+        <p class="muted">Rahhāl is a travel discovery and booking app. It helps travelers find places that match their mood — mountains, forests or beaches — read real trip stories, and reserve a trip in three short steps. The name means “the traveler” in Arabic, and the whole experience is built around the feeling of setting out on a journey.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- SUMMARY -->
+  <section class="section" aria-labelledby="summary">
+    <div class="wrap stack">
+      <h2 id="summary" class="section-title reveal">project summary <span class="star" aria-hidden="true">*</span></h2>
+      <div class="grid grid-2">
+        <article class="card reveal">
+          <h3 class="h3">Challenge</h3>
+          <p class="muted">Planning a trip means jumping between travel agencies, review sites and booking apps. Prices hide extra fees until checkout, information is scattered or outdated, and travelers end up overwhelmed instead of excited.</p>
+        </article>
+        <article class="card solution reveal" data-delay="1">
+          <h3 class="h3">Solution</h3>
+          <p>Rahhāl brings discovery and booking into one calm flow: browse places by mood, read trip stories and see how many travelers went before you, then reserve in three guided steps — with the price per person and the trip total visible the whole time.</p>
+        </article>
+      </div>
+      <dl class="grid grid-3">
+        <div class="card meta reveal"><dt class="k">Category</dt><dd class="v" style="margin:0">Travel ✈️</dd></div>
+        <div class="card meta reveal" data-delay="1"><dt class="k">My Role</dt><dd class="v" style="margin:0">UI Designer</dd></div>
+        <div class="card meta reveal" data-delay="2"><dt class="k">Tools</dt><dd class="v" style="margin:0">Figma</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section" aria-labelledby="process">
+    <div class="wrap stack">
+      <h2 id="process" class="section-title reveal">design process <span class="star" aria-hidden="true">*</span></h2>
+      <ol class="grid grid-6" style="padding:0;list-style:none;margin:0">
+        <li class="card step reveal"><span class="n">01</span><span class="t">Research</span></li>
+        <li class="card step reveal" data-delay="1"><span class="n">02</span><span class="t">Moodboard</span></li>
+        <li class="card step reveal" data-delay="2"><span class="n">03</span><span class="t">Persona</span></li>
+        <li class="card step reveal"><span class="n">04</span><span class="t">User Flow</span></li>
+        <li class="card step reveal" data-delay="1"><span class="n">05</span><span class="t">Wireframes</span></li>
+        <li class="card step reveal" data-delay="2"><span class="n">06</span><span class="t">Hi-Fi &amp; Prototype</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- PERSONA -->
+  <section class="band persona-band" aria-labelledby="persona">
+    <div class="wrap stack">
+      <h2 id="persona" class="section-title reveal">persona <span class="star" aria-hidden="true">*</span></h2>
+      <article class="card persona-card reveal">
+        <div class="persona-head">
+          <img src="img/persona.webp" width="240" height="240" loading="lazy" alt="3D illustration of Sara, a young Saudi woman in a navy hijab holding her phone.">
+          <div>
+            <h3 class="h3">Sara Al-Harbi</h3>
+            <p class="role">29 · Marketing Specialist · Riyadh</p>
+          </div>
+        </div>
+        <p class="quote">“I want to know exactly where I’m going and what I’m paying — before I fall in love with a place.”</p>
+        <p class="muted">Sara takes three or four short trips a year, usually weekends with friends inside Saudi Arabia and the Gulf. She plans everything on her phone between meetings and loves discovering places she hasn’t seen on social media yet.</p>
+      </article>
+      <div class="grid grid-2">
+        <article class="card goal-card reveal">
+          <h3 class="h4">Goals</h3>
+          <ul class="bullets">
+            <li>Discover new places that fit her mood and budget</li>
+            <li>See the full price before she commits</li>
+            <li>Book a whole trip in a few minutes from her phone</li>
+            <li>Trust what she reads about a place</li>
+          </ul>
+        </article>
+        <article class="card goal-card reveal" data-delay="1">
+          <h3 class="h4">Pain Points</h3>
+          <ul class="bullets">
+            <li>Hidden fees that only appear at checkout</li>
+            <li>Outdated or unreliable info from agencies</li>
+            <li>Too much information with no clear order</li>
+            <li>Long booking forms on small screens</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- USER FLOW -->
+  <section class="section" aria-labelledby="flow">
+    <div class="wrap stack">
+      <h2 id="flow" class="section-title reveal">user flow <span class="star" aria-hidden="true">*</span></h2>
+      <p class="lead reveal">The main path from first launch to a reserved trip. Every screen in the hi-fi section below maps to a step here.</p>
+      <ol class="flow reveal" aria-label="User flow steps">
+        <li><span class="chip chip--end"><b>1</b>Onboarding</span></li>
+        <li aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
+        <li><span class="chip"><b>2</b>Sign in / Sign up</span></li>
+        <li aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
+        <li><span class="chip"><b>3</b>Home · pick a category</span></li>
+        <li aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
+        <li><span class="chip"><b>4</b>Place details</span></li>
+        <li aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
+        <li><span class="chip"><b>5</b>Reserve trip</span></li>
+        <li aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
+        <li><span class="chip"><b>6</b>Date &amp; time</span></li>
+        <li aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
+        <li><span class="chip"><b>7</b>Traveler details</span></li>
+        <li aria-hidden="true"><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
+        <li><span class="chip chip--end"><b>8</b>Payment</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- MOODBOARD -->
+  <section class="section" aria-labelledby="mood">
+    <div class="wrap stack">
+      <h2 id="mood" class="section-title reveal">mood-board <span class="star" aria-hidden="true">*</span></h2>
+      <p class="lead reveal">Rahhāl’s look is inspired by the journey itself: a deep ocean navy for trust and calm, a warm sun yellow for discovery and every primary action, and a soft charcoal for easy-to-read text. Real destination photography carries the emotion, while Maven Pro keeps the interface friendly and clear.</p>
+      <div class="mood-grid reveal">
+        <img class="a" src="img/mood1.webp" width="856" height="441" loading="lazy" alt="Inspiration: a travel website hero with turquoise sea and cliffs.">
+        <img class="b" src="img/mood5.webp" width="692" height="542" loading="lazy" alt="Inspiration: calm teal travel app screens with a journey timeline.">
+        <img class="c" src="img/mood2.webp" width="511" height="383" loading="lazy" alt="Inspiration: bright travel app with illustrated destinations.">
+        <img class="d" src="img/mood3.webp" width="545" height="784" loading="lazy" alt="Inspiration: explore screen with hotel cards and a beach sign-in screen.">
+        <img class="e" src="img/mood4.webp" width="347" height="261" loading="lazy" alt="Inspiration: dark hiking app with a volcano photo.">
+      </div>
+      <div class="swatches reveal" aria-label="Color palette">
+        <div class="swatch" style="background:#013D59"><b>Deep Ocean</b><span>#013D59</span></div>
+        <div class="swatch" style="background:#FFD05A;color:#292D2E"><b>Golden Sun</b><span>#FFD05A</span></div>
+        <div class="swatch" style="background:#292D2E"><b>Charcoal Stone</b><span>#292D2E</span></div>
+      </div>
+      <div class="card type-card reveal">
+        <span class="aa" aria-hidden="true">Aa</span>
+        <div class="stack" style="gap:8px">
+          <p class="name">Maven Pro</p>
+          <p class="muted">Regular · Medium · Bold</p>
+          <p class="sample">Which horizon calls you to explore today?</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WIREFRAMES -->
+  <section class="section" aria-labelledby="wire">
+    <div class="wrap stack">
+      <h2 id="wire" class="section-title reveal">wire-frames <span class="star" aria-hidden="true">*</span></h2>
+      <p class="lead reveal">Low-fidelity layouts for the six key screens — used to test the order of content and the position of the main actions before adding color and imagery.</p>
+      <div class="grid grid-6 wf">
+        <img class="reveal" src="img/wf1.webp" width="366" height="792" loading="lazy" alt="Wireframe: onboarding">
+        <img class="reveal" data-delay="1" src="img/wf2.webp" width="366" height="792" loading="lazy" alt="Wireframe: sign in">
+        <img class="reveal" data-delay="2" src="img/wf3.webp" width="366" height="792" loading="lazy" alt="Wireframe: choose favorite places">
+        <img class="reveal" src="img/wf4.webp" width="366" height="802" loading="lazy" alt="Wireframe: home">
+        <img class="reveal" data-delay="1" src="img/wf5.webp" width="366" height="792" loading="lazy" alt="Wireframe: place details">
+        <img class="reveal" data-delay="2" src="img/wf6.webp" width="366" height="792" loading="lazy" alt="Wireframe: booking">
+      </div>
+    </div>
+  </section>
+
+  <!-- HI-FI -->
+  <section class="band hifi" aria-labelledby="hifi">
+    <div class="wrap stack">
+      <h2 id="hifi" class="section-title reveal">hi-fi <span class="star" aria-hidden="true">*</span></h2>
+      <p class="lead reveal">The final screens, and the reasoning behind each design decision.</p>
+
+      <div class="journey-wrap" data-journey>
+        <article class="shot reveal">
+          <div class="shot__text">
+            <p class="shot__label">01 — Onboarding</p>
+            <h3 class="h3">Onboarding</h3>
+            <p>Three full-bleed slides — “Seek the Horizon”, “Visit Top Sights” and “Inspire Fellow Explorers” — set the mood with real landscapes before asking anything of the user.</p>
+            <ul class="bullets">
+              <li>Yellow on deep landscapes gives the main button the highest contrast on the screen</li>
+              <li>Progress bars show exactly how many slides are left</li>
+              <li>A short headline plus one supporting line keeps each slide quick to read</li>
+            </ul>
+          </div>
+          <div class="shot__screens three" data-journey-point>
+            <figure class="screen" style="margin:0"><img src="img/onb1.webp" width="390" height="844" loading="lazy" alt="Onboarding slide 1: Seek the Horizon"></figure>
+            <figure class="screen" style="margin:0"><img src="img/onb2.webp" width="390" height="844" loading="lazy" alt="Onboarding slide 2: Visit Top Sights Around the World"></figure>
+            <figure class="screen" style="margin:0"><img src="img/onb3.webp" width="390" height="844" loading="lazy" alt="Onboarding slide 3: Inspire Fellow Explorers"></figure>
+          </div>
+        </article>
+
+        <article class="shot shot--rev reveal" style="background:#e9f0f3">
+          <div class="shot__text">
+            <p class="shot__label">02 — Sign in</p>
+            <h3 class="h3">Sign in</h3>
+            <p>A light, calm screen right after the dark onboarding marks the shift from inspiration to action. Only the essentials are shown: email, password and social sign-in.</p>
+            <ul class="bullets">
+              <li>Floating labels keep context while typing</li>
+              <li>“Sign in” is the only yellow button; “Create Account” is outlined so the two never compete</li>
+              <li>Show/hide password and “Forgot password?” sit where the thumb expects them</li>
+            </ul>
+          </div>
+          <div class="shot__screens" data-journey-point>
+            <figure class="screen" style="margin:0"><img src="img/login.webp" width="391" height="844" loading="lazy" alt="Sign in screen with the Rahhāl logo, email and password fields"></figure>
+          </div>
+        </article>
+
+        <article class="shot reveal">
+          <div class="shot__text">
+            <p class="shot__label">03 — Home</p>
+            <h3 class="h3">Home</h3>
+            <p>The home screen opens with a question — “Which horizon calls you to explore today?” — turning search into an invitation. Travelers browse by mood and see real places from Saudi Arabia and the Gulf.</p>
+            <ul class="bullets">
+              <li>Category chips (Mountain, Forest, Beach) filter instantly; the active one is outlined in yellow</li>
+              <li>Large photo cards show name, region and rating at a glance</li>
+              <li>Search sits at the top for travelers who already know where to go</li>
+            </ul>
+          </div>
+          <div class="shot__screens" data-journey-point>
+            <figure class="screen" style="margin:0"><img src="img/home.webp" width="390" height="1142" loading="lazy" alt="Home screen: Which horizon calls you to explore today?"></figure>
+          </div>
+        </article>
+
+        <article class="shot shot--rev reveal" style="background:#e9f0f3">
+          <div class="shot__text">
+            <p class="shot__label">04 — Place details</p>
+            <h3 class="h3">Place details</h3>
+            <p>Everything a traveler checks before deciding lives on one page: the place, its story, photos, social proof and the price.</p>
+            <ul class="bullets">
+              <li>Price per person is pinned next to “Reserve Trip” — no surprises later</li>
+              <li>“230 people have explored this place” with avatars builds trust</li>
+              <li>The trip story is shortened with “More” to keep the page easy to scan</li>
+            </ul>
+          </div>
+          <div class="shot__screens" data-journey-point>
+            <figure class="screen" style="margin:0"><img src="img/detail.webp" width="390" height="1519" loading="lazy" alt="Place details screen for Asir Mountains (Jabal Sawda)"></figure>
+          </div>
+        </article>
+
+        <article class="shot reveal">
+          <div class="shot__text">
+            <p class="shot__label">05 — Reservation</p>
+            <h3 class="h3">Reservation flow</h3>
+            <p>Booking is split into three steps — Time &amp; Date, Details and Payment — with a stepper at the top so travelers always know where they are.</p>
+            <ul class="bullets">
+              <li>The trip total stays visible at the bottom of every step</li>
+              <li>Local payment options (stc pay, Apple Pay) sit next to cards</li>
+              <li>Completed steps turn into check marks to reward progress</li>
+            </ul>
+          </div>
+          <div class="shot__screens three" data-journey-point>
+            <figure class="screen" style="margin:0"><img src="img/book1.webp" width="390" height="844" loading="lazy" alt="Reservation step 1: select journey dates"></figure>
+            <figure class="screen" style="margin:0"><img src="img/book2.webp" width="390" height="844" loading="lazy" alt="Reservation step 2: contact details"></figure>
+            <figure class="screen" style="margin:0"><img src="img/book3.webp" width="390" height="844" loading="lazy" alt="Reservation step 3: payment method"></figure>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEARNED -->
+  <section class="section" aria-labelledby="learned">
+    <div class="wrap stack">
+      <h2 id="learned" class="section-title reveal">what I learned <span class="star" aria-hidden="true">*</span></h2>
+      <div class="grid grid-3 learn">
+        <article class="card reveal"><h3 class="h4">Transparency is UI</h3><p class="muted">Pinning the price per person on the details page and the total on every booking step showed me that trust is designed into the layout, not only written in the copy.</p></article>
+        <article class="card reveal" data-delay="1"><h3 class="h4">Mood first, details second</h3><p class="muted">Leading with inspiration (onboarding, categories) and then switching to calm, simple forms made the journey from “dreaming” to “booking” feel natural.</p></article>
+        <article class="card reveal" data-delay="2"><h3 class="h4">Next steps</h3><p class="muted">Test the reservation flow with five travelers, add Arabic (RTL) support, and design the booking confirmation and “My Trips” screens.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROTOTYPE -->
+  <section class="section" id="prototype" aria-labelledby="proto">
+    <div class="wrap stack">
+      <h2 id="proto" class="section-title reveal">prototype <span class="star" aria-hidden="true">*</span></h2>
+      <div class="proto reveal">
+        <div class="phone"><img src="img/home.webp" width="390" height="1142" loading="lazy" alt="Rahhāl home screen"></div>
+        <div class="proto__text">
+          <h3 class="h3">Try it yourself</h3>
+          <p class="muted">Tap through the full journey — from onboarding to payment — in the interactive Figma prototype. It works on desktop and on your phone.</p>
+          <div class="proto__btns">
+            <button class="btn" type="button" data-embed="proto-embed">Play prototype here</button>
+            <a class="btn btn--ghost" href="https://www.figma.com/proto/f6yiUgyclQ3a7x3BSUboQo/Hamda-Alshamsi_Week-3-Tasks---AFK-Bootcamp-17.0--Community-?node-id=2112-7429&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=1%3A240&amp;starting-point-node-id=1%3A1677&amp;hide-ui=1" target="_blank" rel="noopener">Open full screen ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="embed" id="proto-embed" data-title="Rahhāl interactive prototype"
+           data-src="https://www.figma.com/embed?embed_host=share&amp;url=https%3A%2F%2Fwww.figma.com%2Fproto%2Ff6yiUgyclQ3a7x3BSUboQo%2FHamda-Alshamsi_Week-3-Tasks---AFK-Bootcamp-17.0--Community-%3Fnode-id%3D2112-7429%26scaling%3Dscale-down%26content-scaling%3Dfixed%26page-id%3D1%253A240%26starting-point-node-id%3D1%253A1677%26hide-ui%3D1"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="band footer">
+  <div class="wrap stack">
+    <p class="section-title">thank you for your time</p>
+    <p class="h4">Made with love ❤️</p>
+    <hr>
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center">
+      <small>A UI case study by Hamda Alshamsi · <span data-year>2026</span></small>
+      <nav aria-label="Footer"><a href="../">All case studies</a><a href="#main">Back to top ↑</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>
