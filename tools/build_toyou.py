@@ -6,7 +6,7 @@ from html import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://cyberx000.github.io/case-studies"
-V = "7"
+V = "8"
 
 T = {
  "en": dict(
