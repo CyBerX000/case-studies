@@ -1,0 +1,14 @@
+[
+  {"slug": "harfonia", "banner": [1560, 832],
+   "en": {"name": "Harfonia — AI Alphabet App for Kids", "eyebrow": "AI Education App · UI Design", "card": "Harfonia — letters that come alive", "alt": "Harfonia AI alphabet app for kids"},
+   "ar": {"eyebrow": "تطبيق تعليمي بالذكاء الاصطناعي · تصميم واجهات", "card": "حرفونيا — حروف تنبض بالحياة", "alt": "تطبيق حرفونيا لتعليم الحروف"}},
+  {"slug": "rahhal", "banner": [1560, 832], "handmade": true,
+   "en": {"name": "Rahhāl — Travel App", "eyebrow": "Travel App · UI Design", "card": "Rahhāl — discover & book trips", "alt": "Rahhāl travel app"},
+   "ar": {"eyebrow": "تطبيق سفر · تصميم واجهات", "card": "رحّال — اكتشف واحجز رحلتك", "alt": "تطبيق رحّال للسفر"}},
+  {"slug": "elixira", "banner": [1560, 832],
+   "en": {"name": "Elixira — Wellness E-commerce App", "eyebrow": "E-commerce App · UI Design", "card": "Elixira — a calm wellness store", "alt": "Elixira wellness store app"},
+   "ar": {"eyebrow": "تطبيق متجر إلكتروني · تصميم واجهات", "card": "إلكسيرا — متجر عافية هادئ", "alt": "تطبيق متجر إلكسيرا"}},
+  {"slug": "toyou", "banner": [1560, 1101],
+   "en": {"name": "To You — UI Audit & Redesign", "eyebrow": "UI Audit · Redesign", "card": "To You — a food-first redesign", "alt": "To You UI audit and redesign"},
+   "ar": {"eyebrow": "تدقيق واجهة · إعادة تصميم", "card": "تو يو — إعادة تصميم تضع الطعام أولاً", "alt": "تدقيق وإعادة تصميم تو يو"}}
+]

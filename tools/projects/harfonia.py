@@ -1,17 +1,12 @@
-"""Builds harfonia/index.html (EN) and harfonia/ar/index.html (AR) from one template.
-Run:  python3 tools/build_harfonia.py
-"""
-from pathlib import Path
+"""harfonia case study — EN + AR pages from one template. Built by tools/build.py."""
 from html import escape
+from kit import Page, ARROW, BASE, write
 
-ROOT = Path(__file__).resolve().parent.parent
-BASE = "https://cyberx000.github.io/case-studies"
+SLUG = "harfonia"
 PROTO = ("https://www.figma.com/proto/Zo4lWfNxonBTzlYXNBXp75/Hmada_Alshamsi_The-Finale---AFK-Bootcamp--Community-"
          "?node-id=2014-1983&page-id=1%3A135&starting-point-node-id=2014%3A1983&scaling=scale-down-width&content-scaling=fixed&hide-ui=1")
-EMBED = "https://www.figma.com/embed?embed_host=share&url=" + (
-    PROTO.replace("%", "%25").replace(":", "%3A").replace("/", "%2F").replace("?", "%3F").replace("=", "%3D").replace("&", "%26"))
-V = "8"
-ARROW = '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2326A2A0' stroke='%23223215' stroke-width='4'/%3E%3Cpath d='M26 20l18 12-18 12z' fill='%23223215'/%3E%3C/svg%3E"
+NUM_PAD = True
 
 T = {
  "en": dict(
@@ -149,18 +144,10 @@ T = {
 }
 
 def page(lang):
-    t = T[lang]; ar = lang == "ar"
-    up = "../../" if ar else "../"
-    img = "../img/" if ar else "img/"
-    url = f"{BASE}/harfonia/ar/" if ar else f"{BASE}/harfonia/"
-    en_href, ar_href = ("../", "./") if ar else ("./", "ar/")
-    a_en = ' class="is-active" aria-current="page"' if not ar else ""
-    a_ar = ' class="is-active" aria-current="page"' if ar else ""
-    toggle = (f'<nav class="lang-toggle" data-pos="{1 if ar else 0}" aria-label="Language / اللغة"><span class="lang-thumb" aria-hidden="true"></span>'
-              f'<a href="{en_href}" lang="en" hreflang="en"{a_en}>EN</a><a href="{ar_href}" lang="ar" hreflang="ar"{a_ar}>عربي</a></nav>')
-    num = (lambda i: "".join("٠١٢٣٤٥٦٧٨٩"[int(c)] for c in str(i).zfill(2))) if ar else (lambda i: str(i).zfill(2))
-    d = lambda i: f' data-delay="{i % 3}"' if i % 3 else ""
-    li = lambda items: "".join(f"<li>{x}</li>" for x in items)
+    t = T[lang]; pg = Page(SLUG, lang, t); ar = pg.ar
+    up, img, home_link = pg.up, pg.img, pg.home
+    d, li = pg.d, pg.li
+    num = (lambda i: pg.num(i, pad=True)) if NUM_PAD else pg.num
 
     pills = "".join(f'<li class="pill{" pill--solid" if i == 0 else ""}">{x}</li>' for i, x in enumerate(t["tags"]))
     metas = "".join(f'<div class="card meta reveal"{d(i)}><dt class="k">{k}</dt><dd class="v" style="margin:0">{v}</dd></div>' for i, (k, v) in enumerate(t["meta"]))
@@ -179,50 +166,10 @@ def page(lang):
           <div class="shot__screens {cls}" data-journey-point>{figs}</div>
         </article>''')
     learns = "".join(f'<article class="card reveal"{d(i)}><h3 class="h4">{h}</h3><p class="muted">{p}</p></article>' for i, (h, p) in enumerate(t["learn"]))
-    fonts = ("family=Readex+Pro:wght@300;400;500;600;700&family=Alexandria:wght@400;500;600;700&family=Montserrat:wght@500;600" if ar
-             else "family=Alexandria:wght@400;500;600;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Readex+Pro:wght@400;500")
-    rtl_css = f'\n  <link rel="stylesheet" href="{up}assets/css/rtl.css?v={V}">' if ar else ""
-    css_proj = "../harfonia.css" if ar else "harfonia.css"
-    home_link = f"{up}ar/" if ar else up
-    author = "حمدة الشامسي" if ar else "Hamda Alshamsi"
-    return f'''<!DOCTYPE html>
-<html lang="{lang}" dir="{t["dir"]}" class="no-js">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{t["title"]}</title>
-  <meta name="description" content="{escape(t["desc"])}">
-  <meta name="author" content="{author}">
-  <link rel="canonical" href="{url}">
-  <link rel="alternate" hreflang="en" href="{BASE}/harfonia/">
-  <link rel="alternate" hreflang="ar" href="{BASE}/harfonia/ar/">
-  <link rel="alternate" hreflang="x-default" href="{BASE}/harfonia/">
-  <meta name="theme-color" content="#208d6e">
-  <meta property="og:type" content="article">{'''
-  <meta property="og:locale" content="ar_SA">''' if ar else ""}
-  <meta property="og:title" content="{escape(t["og_t"])}">
-  <meta property="og:description" content="{escape(t["og_d"])}">
-  <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{BASE}/harfonia/img/og.jpg">
-  <meta property="og:image:width" content="1560">
-  <meta property="og:image:height" content="832">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2326A2A0' stroke='%23223215' stroke-width='4'/%3E%3Cpath d='M26 20l18 12-18 12z' fill='%23223215'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{up}assets/css/base.css?v={V}">
-  <link rel="stylesheet" href="{css_proj}?v={V}">{rtl_css}
-  <script type="application/ld+json">{{"@context":"https://schema.org","@type":"CreativeWork","name":"{t["og_t"]}","author":{{"@type":"Person","name":"{author}"}},"image":"{BASE}/harfonia/img/og.jpg","inLanguage":"{lang}"}}</script>
-</head>
-<body>
-<a class="skip-link" href="#main">{t["skip"]}</a>
-<header class="topbar">
-  <div class="wrap">
-    <a class="back" href="{home_link}">{t["back"]}</a>
-    <div class="topbar__end"><a href="#prototype">{t["view"]}</a>{toggle}</div>
-  </div>
-</header>
+    return pg.head("#208d6e", ICON,
+                  "family=Alexandria:wght@400;500;600;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Readex+Pro:wght@400;500",
+                  "family=Readex+Pro:wght@300;400;500;600;700&family=Alexandria:wght@400;500;600;700&family=Montserrat:wght@500;600",
+                  og_size=(1560, 832), preload=None) + "\n\n" + pg.topbar("#prototype", t["view"]) + f'''
 
 <main id="main">
   <section class="hero" aria-labelledby="title">
@@ -339,44 +286,7 @@ def page(lang):
     </div>
   </section>
 
-  <section class="section" id="prototype" aria-labelledby="proto">
-    <div class="wrap stack">
-      <h2 id="proto" class="section-title reveal">{t["proto_h"]} <span class="star" aria-hidden="true">*</span></h2>
-      <div class="proto reveal">
-        <div class="proto-stage" id="proto-stage" data-title="{t["proto_title"]}" data-src="{escape(EMBED)}">
-          <div class="phone"><img src="{img}main.webp" width="390" height="801" loading="lazy" alt="{t["proto_alt"]}"></div>
-        </div>
-        <div class="proto__text">
-          <h3 class="h3">{t["try_h"]}</h3>
-          <p class="muted">{t["try_p"]}</p>
-          <div class="proto__btns">
-            <button class="btn" type="button" data-embed="proto-stage" data-loaded="{t["loaded"]}">{t["play"]}</button>
-            <a class="btn btn--ghost" href="{escape(PROTO)}" target="_blank" rel="noopener">{t["full"]}</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+''' + pg.proto(PROTO, "main.webp", 390, 801) + f'''
 </main>
 
-<footer class="band footer">
-  <div class="wrap stack">
-    <p class="section-title">{t["thanks"]}</p>
-    <p class="h4">{t["love"]}</p>
-    <hr>
-    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center">
-      <small>{t["credit"]} · <span data-year>2026</span></small>
-      <nav aria-label="{t["foot_label"]}"><a href="{home_link}">{t["all"]}</a><a href="#main">{t["top"]}</a></nav>
-    </div>
-  </div>
-</footer>
-<script src="{up}assets/js/main.js?v={V}" defer></script>
-</body>
-</html>
-'''
-
-if __name__ == "__main__":
-    (ROOT / "harfonia" / "ar").mkdir(parents=True, exist_ok=True)
-    (ROOT / "harfonia" / "index.html").write_text(page("en"), encoding="utf-8")
-    (ROOT / "harfonia" / "ar" / "index.html").write_text(page("ar"), encoding="utf-8")
-    print("built harfonia EN + AR")
+''' + pg.footer()

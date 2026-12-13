@@ -1,17 +1,12 @@
-"""Builds elixira/index.html (EN) and elixira/ar/index.html (AR) from one template.
-Run:  python3 tools/build_elixira.py
-"""
-from pathlib import Path
+"""elixira case study — EN + AR pages from one template. Built by tools/build.py."""
 from html import escape
+from kit import Page, ARROW, BASE, write
 
-ROOT = Path(__file__).resolve().parent.parent
-BASE = "https://cyberx000.github.io/case-studies"
+SLUG = "elixira"
 PROTO = ("https://www.figma.com/proto/f6yiUgyclQ3a7x3BSUboQo/Hamda-Alshamsi_Week-3-Tasks---AFK-Bootcamp-17.0--Community-"
          "?node-id=2138-7704&page-id=1%3A22406&starting-point-node-id=2138%3A7704&scaling=scale-down-width&content-scaling=fixed&hide-ui=1")
-EMBED = "https://www.figma.com/embed?embed_host=share&url=" + (
-    PROTO.replace("%", "%25").replace(":", "%3A").replace("/", "%2F").replace("?", "%3F").replace("=", "%3D").replace("&", "%26"))
-V = "8"
-ARROW = '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23E6A88A'/%3E%3Cstop offset='1' stop-color='%239AC79F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M8 34a24 22 0 0 1 48 0z' fill='url(%23g)'/%3E%3Crect x='22' y='34' width='20' height='20' rx='6' fill='url(%23g)'/%3E%3C/svg%3E"
+NUM_PAD = False
 
 T = {
  "en": dict(
@@ -145,19 +140,10 @@ T = {
 }
 
 def page(lang):
-    t = T[lang]; ar = lang == "ar"
-    up = "../../" if ar else "../"          # to site root
-    img = "../img/" if ar else "img/"
-    url = f"{BASE}/elixira/ar/" if ar else f"{BASE}/elixira/"
-    en_href, ar_href = ("../", "./") if ar else ("./", "ar/")
-    def toggle():
-        a_en = ' class="is-active" aria-current="page"' if not ar else ""
-        a_ar = ' class="is-active" aria-current="page"' if ar else ""
-        return (f'<nav class="lang-toggle" data-pos="{1 if ar else 0}" aria-label="Language / اللغة"><span class="lang-thumb" aria-hidden="true"></span>'
-                f'<a href="{en_href}" lang="en" hreflang="en"{a_en}>EN</a><a href="{ar_href}" lang="ar" hreflang="ar"{a_ar}>عربي</a></nav>')
-    num = (lambda i: "٠١٢٣٤٥٦٧٨٩"[i]) if ar else (lambda i: str(i))
-    li = lambda items: "".join(f"<li>{x}</li>" for x in items)
-    d = lambda i: f' data-delay="{i % 3}"' if i % 3 else ""
+    t = T[lang]; pg = Page(SLUG, lang, t); ar = pg.ar
+    up, img, home_link = pg.up, pg.img, pg.home
+    d, li = pg.d, pg.li
+    num = (lambda i: pg.num(i, pad=True)) if NUM_PAD else pg.num
 
     flow = []
     for i, s in enumerate(t["flow"]):
@@ -193,52 +179,11 @@ def page(lang):
     metas = "".join(f'<div class="card meta reveal"{d(i)}><dt class="k">{k}</dt><dd class="v" style="margin:0">{v}</dd></div>' for i, (k, v) in enumerate(t["meta"]))
     learns = "".join(f'<article class="card reveal"{d(i)}><h3 class="h4">{h}</h3><p class="muted">{p}</p></article>' for i, (h, p) in enumerate(t["learn"]))
     pills = "".join(f'<li class="pill{" pill--solid" if i == 0 else ""}">{x}</li>' for i, x in enumerate(t["tags"]))
-    fonts = ("family=Readex+Pro:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&family=Montserrat:wght@500;600"
-             if ar else "family=Poppins:wght@400;500;600;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Readex+Pro:wght@400;500")
-    rtl_css = f'\n  <link rel="stylesheet" href="{up}assets/css/rtl.css?v={V}">' if ar else ""
-    css_proj = "../elixira.css" if ar else "elixira.css"
-    home_link = f"{up}ar/" if ar else up
 
-    return f'''<!DOCTYPE html>
-<html lang="{lang}" dir="{t["dir"]}" class="no-js">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{t["title"]}</title>
-  <meta name="description" content="{escape(t["desc"])}">
-  <meta name="author" content="{"حمدة الشامسي" if ar else "Hamda Alshamsi"}">
-  <link rel="canonical" href="{url}">
-  <link rel="alternate" hreflang="en" href="{BASE}/elixira/">
-  <link rel="alternate" hreflang="ar" href="{BASE}/elixira/ar/">
-  <link rel="alternate" hreflang="x-default" href="{BASE}/elixira/">
-  <meta name="theme-color" content="#2c2e32">
-  <meta property="og:type" content="article">{'''
-  <meta property="og:locale" content="ar_SA">''' if ar else ""}
-  <meta property="og:title" content="{escape(t["og_t"])}">
-  <meta property="og:description" content="{escape(t["og_d"])}">
-  <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{BASE}/elixira/img/og.jpg">
-  <meta property="og:image:width" content="1560">
-  <meta property="og:image:height" content="832">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23E6A88A'/%3E%3Cstop offset='1' stop-color='%239AC79F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M8 34a24 22 0 0 1 48 0z' fill='url(%23g)'/%3E%3Crect x='22' y='34' width='20' height='20' rx='6' fill='url(%23g)'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{up}assets/css/base.css?v={V}">
-  <link rel="stylesheet" href="{css_proj}?v={V}">{rtl_css}
-  <link rel="preload" as="image" href="{img}home.webp">
-  <script type="application/ld+json">{{"@context":"https://schema.org","@type":"CreativeWork","name":"{t["og_t"]}","author":{{"@type":"Person","name":"{"حمدة الشامسي" if ar else "Hamda Alshamsi"}"}},"image":"{BASE}/elixira/img/og.jpg","inLanguage":"{lang}"}}</script>
-</head>
-<body>
-<a class="skip-link" href="#main">{t["skip"]}</a>
-
-<header class="topbar">
-  <div class="wrap">
-    <a class="back" href="{home_link}">{t["back"]}</a>
-    <div class="topbar__end"><a href="#prototype">{t["view"]}</a>{toggle()}</div>
-  </div>
-</header>
+    return pg.head("#2c2e32", ICON,
+                  "family=Poppins:wght@400;500;600;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Readex+Pro:wght@400;500",
+                  "family=Readex+Pro:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&family=Montserrat:wght@500;600",
+                  og_size=(1560, 832), preload="home.webp") + "\n\n" + pg.topbar("#prototype", t["view"]) + f'''
 
 <main id="main">
   <section class="hero" aria-labelledby="title">
@@ -372,46 +317,7 @@ def page(lang):
     </div>
   </section>
 
-  <section class="section" id="prototype" aria-labelledby="proto">
-    <div class="wrap stack">
-      <h2 id="proto" class="section-title reveal">{t["proto_h"]} <span class="star" aria-hidden="true">*</span></h2>
-      <div class="proto reveal">
-        <div class="proto-stage" id="proto-stage" data-title="{t["proto_title"]}" data-src="{escape(EMBED)}">
-          <div class="phone"><img src="{img}home.webp" width="390" height="1332" loading="lazy" alt="{t["proto_alt"]}"></div>
-        </div>
-        <div class="proto__text">
-          <h3 class="h3">{t["try_h"]}</h3>
-          <p class="muted">{t["try_p"]}</p>
-          <div class="proto__btns">
-            <button class="btn" type="button" data-embed="proto-stage" data-loaded="{t["loaded"]}">{t["play"]}</button>
-            <a class="btn btn--ghost" href="{escape(PROTO)}" target="_blank" rel="noopener">{t["full"]}</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+''' + pg.proto(PROTO, "home.webp", 390, 1332) + f'''
 </main>
 
-<footer class="band footer">
-  <div class="wrap stack">
-    <p class="section-title">{t["thanks"]}</p>
-    <p class="h4">{t["love"]}</p>
-    <hr>
-    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center">
-      <small>{t["credit"]} · <span data-year>2026</span></small>
-      <nav aria-label="{t["foot_label"]}"><a href="{home_link}">{t["all"]}</a><a href="#main">{t["top"]}</a></nav>
-    </div>
-  </div>
-</footer>
-
-<script src="{up}assets/js/main.js?v={V}" defer></script>
-</body>
-</html>
-'''
-
-if __name__ == "__main__":
-    (ROOT / "elixira").mkdir(exist_ok=True)
-    (ROOT / "elixira" / "ar").mkdir(exist_ok=True)
-    (ROOT / "elixira" / "index.html").write_text(page("en"), encoding="utf-8")
-    (ROOT / "elixira" / "ar" / "index.html").write_text(page("ar"), encoding="utf-8")
-    print("built elixira EN + AR")
+''' + pg.footer()

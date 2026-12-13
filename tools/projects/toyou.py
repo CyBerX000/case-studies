@@ -1,12 +1,10 @@
-"""Builds toyou/index.html (EN) and toyou/ar/index.html (AR) from one template.
-Run:  python3 tools/build_toyou.py
-"""
-from pathlib import Path
+"""toyou case study — EN + AR pages from one template. Built by tools/build.py."""
 from html import escape
+from kit import Page, ARROW, BASE, write
 
-ROOT = Path(__file__).resolve().parent.parent
-BASE = "https://cyberx000.github.io/case-studies"
-V = "8"
+SLUG = "toyou"
+ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23003463'/%3E%3Cpath d='M14 14l38 18-38 18 10-18z' fill='%235FD08A'/%3E%3C/svg%3E"
+NUM_PAD = True
 
 T = {
  "en": dict(
@@ -106,17 +104,10 @@ T = {
 }
 
 def page(lang):
-    t = T[lang]; ar = lang == "ar"
-    up = "../../" if ar else "../"
-    img = "../img/" if ar else "img/"
-    url = f"{BASE}/toyou/ar/" if ar else f"{BASE}/toyou/"
-    en_href, ar_href = ("../", "./") if ar else ("./", "ar/")
-    a_en = ' class="is-active" aria-current="page"' if not ar else ""
-    a_ar = ' class="is-active" aria-current="page"' if ar else ""
-    toggle = (f'<nav class="lang-toggle" data-pos="{1 if ar else 0}" aria-label="Language / اللغة"><span class="lang-thumb" aria-hidden="true"></span>'
-              f'<a href="{en_href}" lang="en" hreflang="en"{a_en}>EN</a><a href="{ar_href}" lang="ar" hreflang="ar"{a_ar}>عربي</a></nav>')
-    num = (lambda i: "".join("٠١٢٣٤٥٦٧٨٩"[int(c)] for c in str(i).zfill(2))) if ar else (lambda i: str(i).zfill(2))
-    d = lambda i: f' data-delay="{i % 3}"' if i % 3 else ""
+    t = T[lang]; pg = Page(SLUG, lang, t); ar = pg.ar
+    up, img, home_link = pg.up, pg.img, pg.home
+    d, li = pg.d, pg.li
+    num = (lambda i: pg.num(i, pad=True)) if NUM_PAD else pg.num
 
     pills = "".join(f'<li class="pill{" pill--solid" if i == 0 else ""}">{x}</li>' for i, x in enumerate(t["tags"]))
     metas = "".join(f'<div class="card card--navy meta reveal"{d(i)}><dt class="k">{k}</dt><dd class="v" style="margin:0">{v}</dd></div>' for i, (k, v) in enumerate(t["meta"]))
@@ -136,49 +127,11 @@ def page(lang):
         </article>''' for i, (h, p) in enumerate(t["pairs"]))
     after = "".join(f'<figure class="reveal"{d(i)}><img src="{img}a{i+1}.webp" width="390" height="842" loading="lazy" alt="{escape(c)}"><figcaption>{c}</figcaption></figure>' for i, c in enumerate(t["red_caps"]))
     learns = "".join(f'<article class="card card--navy reveal"{d(i)}><h3 class="h4">{h}</h3><p class="muted">{p}</p></article>' for i, (h, p) in enumerate(t["learn"]))
-    fonts = ("family=Readex+Pro:wght@300;400;500;600;700&family=Montserrat:wght@500;600" if ar
-             else "family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Readex+Pro:wght@400;500")
-    rtl_css = f'\n  <link rel="stylesheet" href="{up}assets/css/rtl.css?v={V}">' if ar else ""
-    css_proj = "../toyou.css" if ar else "toyou.css"
-    home_link = f"{up}ar/" if ar else up
-    author = "حمدة الشامسي" if ar else "Hamda Alshamsi"
 
-    return f'''<!DOCTYPE html>
-<html lang="{lang}" dir="{t["dir"]}" class="no-js">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{t["title"]}</title>
-  <meta name="description" content="{escape(t["desc"])}">
-  <meta name="author" content="{author}">
-  <link rel="canonical" href="{url}">
-  <link rel="alternate" hreflang="en" href="{BASE}/toyou/">
-  <link rel="alternate" hreflang="ar" href="{BASE}/toyou/ar/">
-  <link rel="alternate" hreflang="x-default" href="{BASE}/toyou/">
-  <meta name="theme-color" content="#003463">
-  <meta property="og:type" content="article">{'''
-  <meta property="og:locale" content="ar_SA">''' if ar else ""}
-  <meta property="og:title" content="{escape(t["og_t"])}">
-  <meta property="og:description" content="{escape(t["og_d"])}">
-  <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{BASE}/toyou/img/og.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23003463'/%3E%3Cpath d='M14 14l38 18-38 18 10-18z' fill='%235FD08A'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?{fonts}&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{up}assets/css/base.css?v={V}">
-  <link rel="stylesheet" href="{css_proj}?v={V}">{rtl_css}
-  <script type="application/ld+json">{{"@context":"https://schema.org","@type":"CreativeWork","name":"{t["og_t"]}","author":{{"@type":"Person","name":"{author}"}},"image":"{BASE}/toyou/img/og.jpg","inLanguage":"{lang}"}}</script>
-</head>
-<body>
-<a class="skip-link" href="#main">{t["skip"]}</a>
-<header class="topbar">
-  <div class="wrap">
-    <a class="back" href="{home_link}">{t["back"]}</a>
-    <div class="topbar__end"><a href="#compare">{t["jump"]}</a>{toggle}</div>
-  </div>
-</header>
+    return pg.head("#003463", ICON,
+                  "family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Readex+Pro:wght@400;500",
+                  "family=Readex+Pro:wght@300;400;500;600;700&family=Montserrat:wght@500;600",
+                  og_size=None, preload=None) + "\n\n" + pg.topbar("#compare", t["jump"]) + f'''
 
 <main id="main">
   <section class="hero" aria-labelledby="title">
@@ -250,24 +203,4 @@ def page(lang):
   </section>
 </main>
 
-<footer class="band footer">
-  <div class="wrap stack">
-    <p class="section-title">{t["thanks"]}</p>
-    <p class="h4">{t["love"]}</p>
-    <hr>
-    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center">
-      <small>{t["credit"]} · <span data-year>2026</span></small>
-      <nav aria-label="{t["foot_label"]}"><a href="{home_link}">{t["all"]}</a><a href="#main">{t["top"]}</a></nav>
-    </div>
-  </div>
-</footer>
-<script src="{up}assets/js/main.js?v={V}" defer></script>
-</body>
-</html>
-'''
-
-if __name__ == "__main__":
-    (ROOT / "toyou" / "ar").mkdir(parents=True, exist_ok=True)
-    (ROOT / "toyou" / "index.html").write_text(page("en"), encoding="utf-8")
-    (ROOT / "toyou" / "ar" / "index.html").write_text(page("ar"), encoding="utf-8")
-    print("built toyou EN + AR")
+''' + pg.footer()
