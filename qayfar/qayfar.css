@@ -1,0 +1,10 @@
+@import url("../assets/css/story.css?v=9");
+/* Qayfar — Ember: warm orange on charcoal, cut corners like the logo */
+:root { --bg: #120c08; --surface: #2a1b11; --surface-2: #2a1b11; --line: #4a3323; --text: #fff1e4; --muted: #d8bda8; --accent: #ff7a1a; --on-accent: #1a0f07; --radius: 0px; --radius-sm: 0px;
+  --font-display: "Chakra Petch", "Reem Kufi", sans-serif; }
+html[dir="rtl"] { --font-display: "Reem Kufi", "Readex Pro", sans-serif; }
+.b2 { background: #1d130c; }
+.b3 { background: #f3eae2; color: #3a2a22; --text: #3a2a22; --muted: #6e5648; --surface: #fcf7f2; --line: #dccabd; --accent: #b8481f; --on-accent: #fff; }
+.tile, .row img { clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 18px); }
+.hero__img { border: 1px solid var(--line); }
+[dir="rtl"] .h3, [dir="rtl"] .h4 { font-family: "Readex Pro", sans-serif; }

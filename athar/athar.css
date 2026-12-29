@@ -1,0 +1,10 @@
+@import url("../assets/css/story.css?v=9");
+/* Athar — velvet navy; gold only for achievement */
+:root { --bg: #0b1424; --surface: #13213a; --surface-2: #13213a; --line: #26365a; --text: #f6f4ef; --muted: #aab6cb; --accent: #4fb3f6; --on-accent: #0a1a33; --radius: 24px; --radius-sm: 18px;
+  --font-display: "IBM Plex Sans Arabic", "Montserrat", sans-serif; }
+html[dir="rtl"] { --font-display: "IBM Plex Sans Arabic", sans-serif; --font-body: "IBM Plex Sans Arabic", "Montserrat", sans-serif; }
+[dir="rtl"] body, body { font-family: "IBM Plex Sans Arabic", "Montserrat", sans-serif; }
+.b2 { background: #f7f3e9; color: #0a1a33; --text: #0a1a33; --muted: #4a566b; --surface: #fff; --line: #ddd5c2; --accent: #1f5f99; --on-accent: #fff; }
+.hero__img { border: 1px solid var(--line); }
+#days ~ .grid .h4 { color: #7a5c17; }
+#live ~ .open .btn { background: #fff; color: #0a1a33; }

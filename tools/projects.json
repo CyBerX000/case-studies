@@ -13,5 +13,8 @@
    "ar": {"eyebrow": "تدقيق واجهة · إعادة تصميم", "card": "تو يو — إعادة تصميم تضع الطعام أولاً", "alt": "تدقيق وإعادة تصميم تو يو"}},
   {"slug": "playful-seasons", "banner": [1560, 832],
    "en": {"name": "Playful Seasons — Interactive Web Experience", "eyebrow": "Interactive Web · Motion & Sound", "card": "Playful Seasons — four seasons you can touch", "alt": "Four interactive seasons side by side"},
-   "ar": {"eyebrow": "ويب تفاعلي · حركة وصوت", "card": "المواسم تلعب معاك — فصول تلمسها وتسمعها", "alt": "الفصول الأربعة التفاعلية جنباً إلى جنب"}}
+   "ar": {"eyebrow": "ويب تفاعلي · حركة وصوت", "card": "المواسم تلعب معاك — فصول تلمسها وتسمعها", "alt": "الفصول الأربعة التفاعلية جنباً إلى جنب"}},
+  {"slug": "athar", "banner": [1560, 832], "en": {"name": "Athar — AI CV Platform", "eyebrow": "Digital Product · AI", "card": "Athar — a CV for every job ad", "alt": "Athar home page"}, "ar": {"eyebrow": "منتج رقمي · ذكاء اصطناعي", "card": "أثر — سيرة لكل إعلان وظيفة", "alt": "الصفحة الرئيسية لأثر"}},
+  {"slug": "qayfar", "banner": [1560, 832], "en": {"name": "Qayfar — Learning Platform Brand & UI", "eyebrow": "Branding · UI Design", "card": "Qayfar — learning as missions", "alt": "Qayfar logo and two phone screens"}, "ar": {"eyebrow": "هوية بصرية · تصميم واجهات", "card": "قَيْفَر — تعلّم على شكل مهمات", "alt": "شعار قيفر وشاشتا جوال"}},
+  {"slug": "narrations", "banner": [1560, 832], "en": {"name": "Narrations & Narrators — Research Platform UI/UX", "eyebrow": "Knowledge Platform · UI/UX", "card": "Narrations & Narrators — a living manuscript", "alt": "Sign-in page over a warm library scene"}, "ar": {"eyebrow": "منصة معرفية · تصميم واجهات", "card": "الروايات والتراجم — خزانة مخطوطات رقمية", "alt": "صفحة الدخول فوق مشهد مكتبة دافئ"}}
 ]

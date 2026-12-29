@@ -11,6 +11,9 @@ UI/UX case studies, each as a fast, fully responsive web page with an interactiv
 | Elixira — Wellness E-commerce App | [EN](https://cyberx000.github.io/case-studies/elixira/) · [AR](https://cyberx000.github.io/case-studies/elixira/ar/) |
 | To You — UI Audit & Redesign | [EN](https://cyberx000.github.io/case-studies/toyou/) · [AR](https://cyberx000.github.io/case-studies/toyou/ar/) |
 | Playful Seasons — Interactive Web Experience | [EN](https://cyberx000.github.io/case-studies/playful-seasons/) · [AR](https://cyberx000.github.io/case-studies/playful-seasons/ar/) |
+| Athar — AI CV Platform | [EN](https://cyberx000.github.io/case-studies/athar/) · [AR](https://cyberx000.github.io/case-studies/athar/ar/) |
+| Qayfar — Learning Platform Brand & UI | [EN](https://cyberx000.github.io/case-studies/qayfar/) · [AR](https://cyberx000.github.io/case-studies/qayfar/ar/) |
+| Narrations & Narrators — Research Platform UI/UX | [EN](https://cyberx000.github.io/case-studies/narrations/) · [AR](https://cyberx000.github.io/case-studies/narrations/ar/) |
 
 ## Structure
 ```

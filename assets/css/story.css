@@ -1,0 +1,34 @@
+/* Shared layout for short case studies built by tools/story.py. Colours and fonts come from each project's css. */
+.h1, [dir="rtl"] .h1 { font-weight: 700; letter-spacing: 0; line-height: 1.12; font-size: clamp(2.6rem, 1.4rem + 5vw, 5.5rem); }
+.section-title, [dir="rtl"] .section-title { font-weight: 700; letter-spacing: 0; line-height: 1.15; font-size: clamp(2rem, 1.3rem + 2.9vw, 3.75rem); }
+.section-title .star { display: none; }
+.eyebrow { letter-spacing: 0; text-transform: none; }
+.h3 { font-weight: 700; margin-bottom: 8px; }
+.h4 { font-weight: 700; margin-bottom: 6px; }
+.pill { white-space: normal; }
+.hero { padding-top: clamp(40px, 5vw, 76px); }
+.hero .wrap:first-child { display: flex; flex-direction: column; gap: clamp(14px, 1.6vw, 22px); padding-bottom: clamp(28px, 4vw, 52px); }
+.hero__img { width: 100%; height: auto; border-radius: var(--radius); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 24px clamp(20px, 4vw, 56px); margin: 0; padding-top: clamp(20px, 3vw, 36px); border-top: 1px solid var(--line); }
+.facts dt { color: var(--muted); font-size: var(--fs-small); }
+.facts dd { margin: 2px 0 0; font-weight: 600; }
+.rows { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(40px, 6vw, 88px); }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); gap: clamp(20px, 4vw, 64px); align-items: center; }
+.row img, .wide img { width: 100%; height: auto; border-radius: var(--radius-sm); }
+.row .n { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 14px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 700 20px/1 var(--font-display); }
+@media (max-width: 760px) { .row { grid-template-columns: minmax(0, 1fr); } }
+.tile { padding: clamp(18px, 2vw, 28px); border-radius: var(--radius-sm); background: var(--surface); }
+.shots { list-style: none; margin: 0; padding: 0 0 14px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(230px, 1fr); gap: clamp(16px, 2vw, 28px); overflow-x: auto; scroll-snap-type: x proximity; }
+.shots li { scroll-snap-align: start; min-width: 0; }
+.shots img { width: 100%; height: auto; border-radius: 26px; margin-bottom: 14px; }
+.wide { margin: 0; }
+.wide figcaption { margin-top: 12px; }
+.bullets { margin-top: 6px; gap: 12px; }
+.bullets li::before { background: var(--accent); opacity: 1; top: .75em; }
+.open { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+.btn { background: var(--accent); color: var(--on-accent); }
+.pill--solid, .lang-toggle a.is-active { color: var(--on-accent) !important; }
+.footer .section-title { display: block; }
+.footer hr { width: 100%; border: 0; border-top: 1px solid var(--line); margin: 0; }
+.footer nav { display: flex; flex-wrap: wrap; gap: 18px; font-size: var(--fs-small); }
+@media (min-width: 720px) { .grid-2 { grid-template-columns: 1fr 1fr; } }

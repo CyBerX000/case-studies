@@ -1,0 +1,13 @@
+@import url("../assets/css/story.css?v=9");
+/* Narrations & Narrators — "The Manuscript": parchment, ink and copper */
+:root { --bg: #f3ebda; --surface: #fbf6ea; --surface-2: #fbf6ea; --line: #d9c8a8; --text: #33261b; --muted: #6b5a47; --accent: #94552a; --on-accent: #fff; --radius: 10px; --radius-sm: 6px;
+  --font-display: "Amiri", serif; --font-body: "Montserrat", "Cairo", sans-serif; }
+html[dir="rtl"] { --font-display: "Aref Ruqaa", "Amiri", serif; --font-body: "Cairo", sans-serif; }
+[dir="rtl"] body { font-family: "Cairo", "Montserrat", sans-serif; }
+[dir="rtl"] .h1, [dir="rtl"] .section-title { line-height: 1.5; }
+.b2 { background: #eadfc8; }
+.b3 { background: #fbf6ea; --surface: #f3ebda; }
+.night, .footer { background: #0e1511; color: #ece4d0; --text: #ece4d0; --muted: #b9b7a3; --accent: #d9b46a; --on-accent: #0e1511; --line: #2c3b31; }
+.tile { border: 1px solid var(--line); }
+.row img, .wide img { border: 1px solid var(--line); }
+[dir="rtl"] .h3, [dir="rtl"] .h4 { font-family: "Amiri", serif; font-weight: 700; line-height: 1.6; }
