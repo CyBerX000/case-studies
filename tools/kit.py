@@ -11,7 +11,7 @@ from html import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://cyberx000.github.io/case-studies"
-V = "8"  # cache-busting version for shared CSS/JS; bump when they change
+V = "9"  # cache-busting version for shared CSS/JS; bump when they change
 AUTHOR = {"en": "Hamda Alshamsi", "ar": "حمدة الشامسي"}
 ARROW = '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 AR_DIGITS = "٠١٢٣٤٥٦٧٨٩"

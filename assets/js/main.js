@@ -107,6 +107,23 @@
     range.addEventListener('input', () => set(range.value));
   });
 
-  /* 6. Current year in footers */
+  /* 6. Titles that type and erase themselves: data-roles="one|two|three" */
+  document.querySelectorAll('[data-roles]').forEach((el) => {
+    const roles = el.dataset.roles.split('|');
+    if (reduce || roles.length < 2) return;            // motion off: the first title stays
+    let r = 0, n = roles[0].length, erase = true;
+    el.classList.add('is-on');
+    const tick = () => {
+      n += erase ? -1 : 1;
+      el.textContent = roles[r].slice(0, n);
+      let wait = erase ? 38 : 75;
+      if (erase && n === 0) { erase = false; r = (r + 1) % roles.length; wait = 350; }
+      else if (!erase && n === roles[r].length) { erase = true; wait = 2200; }
+      setTimeout(tick, wait);
+    };
+    setTimeout(tick, 2200);
+  });
+
+  /* 7. Current year in footers */
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 })();

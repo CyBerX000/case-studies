@@ -693,6 +693,13 @@
       m.x = X; m.y = Y; m.t = now;
       if (!fresh && Y < H && !e.target.closest?.('.season-mixer')) scene?.move(px, py, X, Y);
     }, { passive: true });
+    /* touch: a finger that starts on the strip above a box plays with it, so flicks up work; anywhere else the page scrolls */
+    let hold = false;
+    addEventListener('touchstart', e => {
+      const q = e.touches[0], X = q.clientX - R.left, Y = q.clientY - R.top; hold = false;
+      if (e.touches.length === 1 && !e.target.closest?.('a,button,input,textarea,select,label,.season-mixer')) each(s => { if (X > s.x - 10 && X < s.x + s.w + 10 && Y > s.y - 70 && Y < s.y + 16) hold = true; });
+    }, { passive: true });
+    addEventListener('touchmove', e => { if (hold && e.cancelable) e.preventDefault(); }, { passive: false });
     addEventListener('pointerdown', e => {
       if (e.target.closest('a,button,input,textarea,select,label,.season-mixer')) return;   // never steal real clicks
       const Y = e.clientY - R.top; if (Y > 0 && Y < H) scene?.down(e.clientX - R.left, Y);

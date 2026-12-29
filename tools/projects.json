@@ -10,5 +10,8 @@
    "ar": {"eyebrow": "تطبيق متجر إلكتروني · تصميم واجهات", "card": "إلكسيرا — متجر عافية هادئ", "alt": "تطبيق متجر إلكسيرا"}},
   {"slug": "toyou", "banner": [1560, 1101],
    "en": {"name": "To You — UI Audit & Redesign", "eyebrow": "UI Audit · Redesign", "card": "To You — a food-first redesign", "alt": "To You UI audit and redesign"},
-   "ar": {"eyebrow": "تدقيق واجهة · إعادة تصميم", "card": "تو يو — إعادة تصميم تضع الطعام أولاً", "alt": "تدقيق وإعادة تصميم تو يو"}}
+   "ar": {"eyebrow": "تدقيق واجهة · إعادة تصميم", "card": "تو يو — إعادة تصميم تضع الطعام أولاً", "alt": "تدقيق وإعادة تصميم تو يو"}},
+  {"slug": "playful-seasons", "banner": [1560, 832],
+   "en": {"name": "Playful Seasons — Interactive Web Experience", "eyebrow": "Interactive Web · Motion & Sound", "card": "Playful Seasons — four seasons you can touch", "alt": "Four interactive seasons side by side"},
+   "ar": {"eyebrow": "ويب تفاعلي · حركة وصوت", "card": "المواسم تلعب معاك — فصول تلمسها وتسمعها", "alt": "الفصول الأربعة التفاعلية جنباً إلى جنب"}}
 ]
