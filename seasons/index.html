@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-s="spring"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المواسم تلعب معاك | حمدة الشامسي</title>
+<meta name="description" content="تجربة ويب تفاعلية: أربعة فصول تلعب فيها بالماوس وتسمع صوتها. تصميم وتوجيه حمدة الشامسي، والكود بالتعاون مع Claude.">
+<link rel="canonical" href="https://hamda-seasons.vercel.app/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://hamda-seasons.vercel.app/">
+<meta property="og:title" content="المواسم تلعب معاك"><meta property="og:description" content="تجربة ويب تفاعلية: أربعة فصول تلعب فيها بالماوس وتسمع صوتها. تصميم وتوجيه حمدة الشامسي، والكود بالتعاون مع Claude.">
+<meta property="og:image" content="https://hamda-seasons.vercel.app/img/autumn.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23f8cfd8'/%3E%3Cpath d='M0 22Q10 14 18 19T32 17A16 16 0 0 1 0 22' fill='%2386b873'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sky:#f8cfd8;--sun:#fff3e2;--h1:#b9d69a;--h2:#86b873;--ink:#3b1a2a;--box:#fffaf6;--deep:#27482f;--pop:#ffb9ca}
+[data-s=summer]{--sky:#ffd363;--sun:#fff4c9;--h1:#ffb648;--h2:#f79a3c;--ink:#46210a;--box:#fffdf4;--deep:#0b4f63;--pop:#ffd363}
+[data-s=autumn]{--sky:#4a2028;--sun:#e9803a;--h1:#6b2c2a;--h2:#351419;--ink:#ffeeda;--box:#5d2b2e;--deep:#2a1014;--pop:#f3b04a}
+[data-s=winter]{--sky:#17364d;--sun:#f3ecd8;--h1:#8fb0c2;--h2:#e4ecee;--ink:#f3f7f8;--box:#27506b;--deep:#0c2233;--pop:#a9d8ea}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--deep);color:var(--ink);font:500 17px/1.6 "Baloo Bhaijaan 2",Tahoma,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.2;margin:0;font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:0;border-radius:99px;padding:6px 22px}
+:focus-visible{outline:3px solid var(--pop);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero{position:relative;min-height:max(600px,86vh);background:var(--sky);overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:36px 20px 0;touch-action:pan-y;transition:background .4s}
+.hero svg{position:absolute;inset:auto 0 0;width:100%;height:100%;pointer-events:none}
+.hero>*:not(svg){position:relative}
+h1{font-size:clamp(32px,5vw,52px);text-align:center}
+.bar{display:flex;gap:10px;align-items:center;margin-top:18px}
+.tabs{display:flex;gap:6px;background:var(--box);padding:5px;border-radius:99px}
+.tabs button{background:none}@media(max-width:480px){.bar{gap:7px}.tabs{gap:2px}.tabs button{padding-inline:9px}}.tabs [aria-pressed=true]{background:var(--ink);color:var(--sky)}
+.mute{position:relative;flex:none;width:54px;height:54px;padding:0;display:grid;place-items:center;background:var(--box);color:var(--ink)}
+.mute[data-sound=on] .x,.mute:not([data-sound=on]) .w{display:none}
+.mute span{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:var(--sky);font-size:14px;line-height:1.5;padding:4px 12px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .15s}
+.mute:focus-visible span{opacity:1}@media(hover:hover){.mute:hover span{opacity:1}}
+.mute[aria-expanded=true] span{opacity:0!important}
+.season-mixer{background:var(--box);color:var(--ink)}
+.box{width:min(680px,100%);margin-top:clamp(150px,27vh,230px);background:var(--box);border-radius:24px;padding:24px 26px;min-height:128px;user-select:none}
+.box p{margin:0}.box b{font-size:21px}
+.still{display:none;margin-top:14px;text-align:center}@media(prefers-reduced-motion:reduce){.still{display:block}}
+</style>
+<main>
+<section class="hero">
+<svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="960" cy="215" r="105" fill="var(--sun)"/><path d="M0 520C190 400 380 440 560 500S960 590 1200 430V700H0Z" fill="var(--h1)"/><path d="M0 610C260 540 460 640 700 610S1060 520 1200 580V700H0Z" fill="var(--h2)"/></svg>
+<h1>المواسم تلعب معاك</h1>
+<div class="bar"><div class="tabs" role="group" aria-label="اختر الموسم"><button data-k="spring" aria-pressed="true">الربيع</button><button data-k="summer" aria-pressed="false">الصيف</button><button data-k="autumn" aria-pressed="false">الخريف</button><button data-k="winter" aria-pressed="false">الشتاء</button></div>
+<button class="mute" type="button" data-season-mute><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="position:static;width:24px;height:24px"><path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/><path class="w" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="x" d="m17 9.5 5 5m0-5-5 5"/></svg><span>شغل الصوت</span></button></div>
+<div class="box"><p><b id="what"></b></p><p id="how"></p></div>
+<p class="still">الحركة موقفة من إعدادات جهازك، شغلها عشان تشوف التأثير.</p>
+</section>
+<style>
+.code{background:var(--deep);color:#fff;padding:52px max(20px,calc(50vw - 520px)) 64px;transition:background .4s}
+.code h2{font-size:28px;margin-bottom:6px}.code p{margin:0 0 14px;max-width:62ch}
+.head{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.code button{background:var(--pop);color:#2a1014}
+pre{direction:ltr;text-align:left;margin:0 0 44px;background:#0003;border-radius:16px;padding:18px 20px;overflow:auto;font:14px/1.6 ui-monospace,Consolas,monospace;tab-size:2}
+#full{max-height:460px}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px 32px;margin:16px 0 48px}
+dt{direction:ltr;text-align:right;font:600 15px ui-monospace,Consolas,monospace;color:var(--pop)}dd{margin:2px 0 0}
+</style>
+<style>
+.made{background:var(--box);color:var(--ink);padding:52px max(20px,calc(50vw - 520px));transition:background .4s}
+.made h2{font-size:28px}.made>p{margin:6px 0 24px;max-width:62ch}
+.made div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 48px}
+.made h3{margin:0 0 4px;font-size:20px}.made div p{margin:0;max-width:52ch}
+.made a{display:inline-block;margin-top:24px;color:inherit;text-underline-offset:5px;padding:8px 0}
+</style>
+<section class="made">
+<h2>كيف سويته مع Claude</h2>
+<p>أنا حمدة الشامسي، وهذا المشروع تجربة في التعاون بين المصمم والذكاء الاصطناعي: التوجيه والقرارات مني، والتنفيذ البرمجي مع <bdi>Claude</bdi>.</p>
+<div>
+<section><h3>دوري</h3><p>بديت من فكرة ثلج يتجمع ويتفاعل مع الماوس، وطلبت توسيعها لأربعة فصول. وجهت الستايل بصور مرجعية، وقررت الأصوات وتوازنها ومكان زر السبيكر وطريقة التحكم فيه، وعدلت بعد كل تجربة.</p></section>
+<section><h3>دور Claude</h3><p>اقترح طريقة اللعب في كل فصل، وكتب الكود للحركة والفيزياء، وولد الأصوات بالكود بدون ملفات صوت، ونفذ التعديلات اللي طلبتها.</p></section>
+</div>
+<a href="https://athar-nest.vercel.app/@hamda-al-shamsi">شوف باقي أعمالي في البورتفوليو</a>
+</section>
+<section class="code">
+<div class="head"><h2>سطر التركيب</h2><button data-copy="tag">انسخ السطر</button></div>
+<p>حط الملف <bdi dir="ltr">seasons.js</bdi> في مجلد موقعك، والصق السطر قبل <bdi dir="ltr">&lt;/body&gt;</bdi>. غير <bdi dir="ltr">.chat-box</bdi> لكلاس العنصر اللي يصير عليه التأثير.</p>
+<pre id="tag" tabindex="0"></pre>
+<h2>الخيارات</h2>
+<p>المتصفح ما يسمح بالصوت إلا بعد أول ضغطة في الصفحة، فالأصوات تبدأ معها. واختيار الزائر للكتم ومستوى البارين ينحفظ لزيارته الجاية.</p>
+<dl>
+<div><dt>data-on</dt><dd>العناصر اللي ينبت أو يتجمع عليها، مثل <bdi dir="ltr">".card, .navbar"</bdi></dd></div>
+<div><dt>data-in</dt><dd>يحصر التأثير داخل قسم واحد، مثل <bdi dir="ltr">".hero"</bdi></dd></div>
+<div><dt>data-count</dt><dd>عدد البتلات أو الفقاعات أو الأوراق أو حبات الثلج في الهوا</dd></div>
+<div><dt>data-colors</dt><dd>ألوان هويتك، مثل <bdi dir="ltr">"#e8507a,#ffffff"</bdi></dd></div>
+<div><dt>data-water</dt><dd>لون الماي في الصيف</dd></div>
+<div><dt>data-sound</dt><dd><bdi dir="ltr">"on"</bdi> يشغل الأصوات مع زر الكتم، و<bdi dir="ltr">"muted"</bdi> يبدأ ساكت، وبدونه الموقع بلا صوت</dd></div>
+<div><dt>data-volume</dt><dd>علو الصوت من 0 إلى 1</dd></div>
+<div><dt>data-ambience</dt><dd>مستوى بار البيئة أول ما تفتح الصفحة، من 0 إلى 1</dd></div>
+<div><dt>data-effects</dt><dd>مستوى بار التأثيرات والحركات أول ما تفتح الصفحة، من 0 إلى 1</dd></div>
+<div><dt>data-season-mute</dt><dd>حطها على زر من تصميمك ويصير هو زر السبيكر، وبدونها يطلع زر جاهز في الزاوية</dd></div>
+<div><dt>data-sound-hover</dt><dd>العناصر اللي تطلع صوت لما يمر عليها الماوس، مثل <bdi dir="ltr">"button, .card"</bdi></dd></div>
+<div><dt>Seasons.mute(true)</dt><dd>يكتم الصوت من الكود، و<bdi dir="ltr">false</bdi> يرجعه</dd></div>
+<div><dt>Seasons.set('autumn')</dt><dd>يبدل الموسم من الكود بدون تحديث الصفحة</dd></div>
+</dl>
+<div class="head"><h2>الكود الكامل</h2><button data-copy="full">انسخ الكود</button></div>
+<p>المواسم الأربعة في ملف واحد. الصقه في ملف جديد باسم <bdi dir="ltr">seasons.js</bdi>.</p>
+<pre id="full" tabindex="0">جاري تحميل الكود…</pre>
+</section>
+</main>
+<script src="seasons.js" data-season="spring" data-on=".box" data-in=".hero" data-sound="on" data-sound-hover="button, dl > div"></script>
+<script>{
+const T={spring:['حديقة فوق الصندوق','مرر الماوس على العشب يتمايل، وبسرعة تتطاير البتلات. اضغط فوق الحافة وازرع وردة.'],
+summer:['مسبح صغير','حرك الماوس في الماي يسوي موج، واضرب الكرة تطير. اضغط فوق الحافة وتنزل كرة ثانية.'],
+autumn:['كومة أوراق','اكنس الأوراق على جنب، أو مرر بسرعة تتطاير. اضغط في أي مكان وتنزل دفعة أوراق.'],
+winter:['ثلج يتجمع','اكنس الثلج بانسيابية يتكور ويتدحرج، وبحركة سريعة لفوق ترمي الكرة. اضغط في أي مكان وتنزل كرة ثلج.']};
+const $=q=>document.querySelector(q),bs=[...document.querySelectorAll('[data-k]')];
+const show=k=>{document.documentElement.dataset.s=k;bs.forEach(b=>b.ariaPressed=b.dataset.k===k);$('#what').textContent=T[k][0];$('#how').textContent=T[k][1];
+$('#tag').textContent=`<script src="seasons.js" data-season="${k}" data-on=".chat-box" data-sound="on" defer><\/script>`};
+const route=()=>{const k=location.hash.slice(1),v=T[k]?k:'spring';show(v);Seasons.set(v)};
+bs.forEach(b=>b.onclick=()=>{location.hash=b.dataset.k});
+addEventListener('hashchange',route);route();
+fetch('seasons.js').then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>$('#full').textContent=t).catch(()=>$('#full').textContent='ما تحمل الكود، حدث الصفحة.');
+document.querySelectorAll('[data-copy]').forEach(b=>{const l=b.textContent;b.onclick=async()=>{const p=$('#'+b.dataset.copy);
+try{await navigator.clipboard.writeText(p.textContent);b.textContent='انتسخ'}catch{getSelection().selectAllChildren(p);b.textContent='محدد، اضغط Ctrl+C'}setTimeout(()=>b.textContent=l,2200)}});
+}</script></body></html>
